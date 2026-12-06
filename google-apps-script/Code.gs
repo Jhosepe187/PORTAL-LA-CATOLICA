@@ -1,6 +1,6 @@
 // Instalar como script vinculado al Google Sheet indicado.
 // Propiedades del script: BACKEND_SECRET (misma clave que .env).
-const SHEET_ID = '1sN5DaUygQIv3lwXmCOyZjHo--saJAkkYYlA-DkXW5iQ';
+const SHEET_ID = '1oOGKUDzX903fU2YVHHEI5ObxZYpP-Xeo7wuXhT2aZM8';
 const AUDIT = 'REGISTROS WEB';
 
 function doPost(e) {

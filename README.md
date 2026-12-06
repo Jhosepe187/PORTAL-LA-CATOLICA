@@ -43,7 +43,7 @@ En esta PC también se puede ejecutar `.\scripts\iniciar.ps1` desde PowerShell: 
 
 ## Conectar el Google Sheet
 
-1. En el archivo https://docs.google.com/spreadsheets/d/1sN5DaUygQIv3lwXmCOyZjHo--saJAkkYYlA-DkXW5iQ/edit abrir **Extensiones → Apps Script**.
+1. En el archivo https://docs.google.com/spreadsheets/d/1oOGKUDzX903fU2YVHHEI5ObxZYpP-Xeo7wuXhT2aZM8/edit abrir **Extensiones → Apps Script**.
 2. Copiar `google-apps-script/Code.gs` al editor. Configurar el manifiesto según `appsscript.json` para usar únicamente el permiso de hojas de cálculo.
 3. Generar una clave aleatoria larga (32 bytes o más). Guardarla en **Configuración del proyecto → Propiedades del script**, nombre `BACKEND_SECRET`. Guardar la misma clave en `.env` como `GOOGLE_SCRIPT_SECRET`. Nunca incluirla en el frontend ni en Git.
 4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como propietario, acceso **Cualquier usuario**. Autorizar el acceso a Google Sheets. El script verifica la clave del servidor antes de acceder al documento y no ofrece lectura pública.
