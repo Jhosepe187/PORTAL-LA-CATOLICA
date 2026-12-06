@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Configuración local y secretos
+.env
+
+# Datos de ejecución y registros
+work/
+*.log
+
+# Vercel CLI
+.vercel/
+
+# Sistema operativo y herramientas locales
+.DS_Store
+Thumbs.db
+.impeccable/
+.claude/
+.vercel
+.env*
+!.env.example
