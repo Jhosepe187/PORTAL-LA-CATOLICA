@@ -19,7 +19,7 @@ function setup(){
     };}};
     sheets.set(name,sheet);return sheet;
   }
-  const target=makeSheet('1° PRIMARIA');
+  const target=makeSheet('1ro PRIM');
   target.values[5]=Array(16).fill('');target.values[5][12]='PAGO EXISTENTE';
   const context=vm.createContext({ContentService:{MimeType:{JSON:'json'},createTextOutput:JSON.parse},PropertiesService:{getScriptProperties:()=>({getProperty:()=> 'secret'})},LockService:{getScriptLock:()=>({waitLock(){},hasLock:()=>true,releaseLock(){}})},SpreadsheetApp:{openById:()=>({getSheetByName:name=>sheets.get(name),insertSheet:makeSheet}),flush(){}},Date,Set,JSON});
   // El mock conserva el encadenamiento de ContentService.
@@ -47,4 +47,14 @@ test('Google bridge: recuperar envío interrumpido y rechazar clave incorrecta',
   assert.equal(send().ok,false);
   assert.equal(send().ok,true);
   assert.equal(sheets.get('REGISTROS WEB').values[1][2],'COMPLETO');
+});
+test('Google bridge: cada grado va a su pestaña del Sheet',()=>{
+  const tabs={Primaria:['1ro PRIM','2do PRIM','3ro PRIM','4to PRIM','5to PRIM','6to PRIM'],Secundaria:['1ro SEC','2do SEC','3ro SEC','4to SEC','5to SEC']};
+  for(const [nivel,names] of Object.entries(tabs)) names.forEach((name,i)=>{
+    const {send,sheets}=setup();
+    if(!sheets.has(name)) sheets.set(name,sheets.get('1ro PRIM'));
+    if(name!=='1ro PRIM') sheets.delete('1ro PRIM');
+    const result=send({...data,estudiantes:[{...data.estudiantes[0],grado:`${i+1}.º`,nivel}]});
+    assert.equal(result.ok,true,`${name}: ${result.error}`);
+  });
 });
