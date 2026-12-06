@@ -4,7 +4,7 @@ import {createApp} from '../backend/server.js';
 import {validate} from '../backend/validation.js';
 import {createPdf,pensionFor} from '../backend/pdf.js';
 import {lookupDni,normalizePerson} from '../backend/dni.js';
-import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 export const sample={tipo:'nuevo',estudiantes:[{nombre:'ESTUDIANTE DE PRUEBA',dni:'00123456',grado:'1.º',nivel:'Primaria',procedencia:'Colegio de prueba'}],contactos:[{parentesco:'Madre',nombre:'MADRE DE PRUEBA',dni:'00012345',celular:'900000000'},{parentesco:'Padre',nombre:'PADRE DE PRUEBA',dni:'00054321',celular:'911111111'}],correo:'prueba@example.com',direccion:'Dirección de prueba',ocupacion:'Docente'};
@@ -37,9 +37,10 @@ test('fichas de 1, 2 y 3 hermanos: una página familiar y tarifas de las referen
   assert.equal(pensionFor(3,2,9),'S/ 450.00');
 });
 test('CSS original y animaciones idénticos a FRONTED FINAL',()=>{
-  const baseline=execFileSync('git',['show','54241f4:estilos.css'],{encoding:'utf8'});
+  // Huella de estilos.css en FRONTED FINAL; este repositorio no conserva ese historial.
+  const baseline='b1cade2a9b9765eca1cdc8897a433284c6718dddb9160ebf3209470123e944d4';
   const current=readFileSync(new URL('../public/css/estilos.css',import.meta.url),'utf8');
-  assert.equal(current.replace(/\r\n/g,'\n'),baseline.replace(/\r\n/g,'\n'));
+  assert.equal(createHash('sha256').update(current.replace(/\r\n/g,'\n')).digest('hex'),baseline);
 });
 test('consulta DNI: nombres, dirección ausente, fallos y token solo en Authorization',async()=>{
   const result=normalizePerson({dni:'00012345',nombres:'NOMBRE PRUEBA',apellidoPaterno:'APELLIDO',apellidoMaterno:'SEGUNDO'},'00012345');
@@ -91,4 +92,10 @@ test('Vercel: api/index.js publica la app y acepta el origen HTTPS detrás del p
   try { vercelApp=(await import('../api/index.js')).default; } finally { delete process.env.VERCEL; }
   assert.equal((await call(await start(vercelApp),{'X-Forwarded-For':'203.0.113.7'})).status,400,'llega a la validación: el origen HTTPS se reconoce');
   assert.equal((await call(await start(createApp()))).status,403,'fuera de Vercel no se confía en X-Forwarded-Proto');
+});
+test('validación acepta Kinder I, II y III y rechaza grados cruzados',()=>{
+  const con=(nivel,grado)=>({...sample,estudiantes:[{...sample.estudiantes[0],nivel,grado}]});
+  for(const grado of ['I','II','III']) assert.equal(validate(con('Kinder',grado)).estudiantes[0].grado,grado);
+  assert.throws(()=>validate(con('Kinder','1.º')));
+  assert.throws(()=>validate(con('Primaria','I')));
 });

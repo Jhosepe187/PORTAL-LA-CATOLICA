@@ -32,8 +32,9 @@ function doPost(e) {
     const occupied = {};
     for (const s of data.estudiantes) {
       const digit = String(s.grado).match(/^([1-6])\.º$/);
-      if(!digit || !['Primaria','Secundaria'].includes(s.nivel) || (s.nivel==='Secundaria' && +digit[1]>5) || !/^\d{8}$/.test(s.dni)) throw new Error('Estudiante inválido.');
-      const tab = ['1ro','2do','3ro','4to','5to','6to'][digit[1]-1]+(s.nivel==='Primaria'?' PRIM':' SEC');
+      const valid = s.nivel==='Kinder' ? ['I','II','III'].includes(s.grado) : digit && (s.nivel==='Primaria' || (s.nivel==='Secundaria' && +digit[1]<=5));
+      if(!valid || !/^\d{8}$/.test(s.dni)) throw new Error('Estudiante inválido.');
+      const tab = s.nivel==='Kinder' ? 'Kinder '+s.grado : ['1ro','2do','3ro','4to','5to','6to'][digit[1]-1]+(s.nivel==='Primaria'?' PRIM':' SEC');
       const sheet = book.getSheetByName(tab);
       if (!sheet) throw new Error('No se encontró la pestaña '+tab+'.');
       const last = Math.max(25,sheet.getLastRow());

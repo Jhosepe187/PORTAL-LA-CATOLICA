@@ -51,7 +51,7 @@ En esta PC también se puede ejecutar `.\scripts\iniciar.ps1` desde PowerShell: 
 
 ### Datos y plantilla
 
-- Cada alumno se ubica según grado y nivel: `1ro PRIM` a `6to PRIM`, `1ro SEC` a `5to SEC`.
+- Cada alumno se ubica según grado y nivel: `Kinder I` a `Kinder III`, `1ro PRIM` a `6to PRIM`, `1ro SEC` a `5to SEC`.
 - Se llena la primera fila libre desde la 6, columnas B:L: número, nombre, grado, DNI, colegio de procedencia, madre/apoderado y celular, padre/apoderado y celular, dirección, correo.
 - Nunca se escriben las columnas de pagos M en adelante. Los importes del PDF siguen las imágenes de referencia y no son comprobantes de pago. En promovidos, inscripción no aplica. Confirmar tarifas con el colegio antes de producción.
 - La pestaña `REGISTROS WEB` conserva la solicitud completa en JSON (todos los alumnos, parentescos, DNI, teléfonos, correo, dirección, ocupación), fecha, tipo e identificador. Las notas de los nombres guardan el identificador para recuperar envíos interrumpidos.

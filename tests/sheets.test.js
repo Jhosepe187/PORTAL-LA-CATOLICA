@@ -58,3 +58,13 @@ test('Google bridge: cada grado va a su pestaña del Sheet',()=>{
     assert.equal(result.ok,true,`${name}: ${result.error}`);
   });
 });
+test('Google bridge: Kinder va a su pestaña',()=>{
+  for(const grado of ['I','II','III']){
+    const {send,sheets}=setup();
+    const sheet=sheets.get('1ro PRIM');
+    sheets.delete('1ro PRIM');sheets.set(`Kinder ${grado}`,sheet);
+    const result=send({...data,estudiantes:[{...data.estudiantes[0],nivel:'Kinder',grado}]});
+    assert.equal(result.ok,true,result.error);
+    assert.equal(sheet.values[5][3],grado);
+  }
+});

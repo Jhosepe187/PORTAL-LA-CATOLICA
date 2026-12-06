@@ -16,8 +16,9 @@ export function validate(input) {
   const estudiantes = input.estudiantes.map(s => {
     const nivel = str(s.nivel, 'el nivel');
     const grado = str(s.grado, 'el grado');
-    const max = nivel === 'Primaria' ? 6 : nivel === 'Secundaria' ? 5 : 0;
-    if (!Array.from({length:max}, (_, i) => `${i + 1}.º`).includes(grado)) fail('El grado no corresponde al nivel.');
+    const numbered = total => Array.from({length:total}, (_, i) => `${i + 1}.º`);
+    const allowed = {Kinder:['I','II','III'], Primaria:numbered(6), Secundaria:numbered(5)};
+    if (!(Object.hasOwn(allowed, nivel) && allowed[nivel].includes(grado))) fail('El grado no corresponde al nivel.');
     return { nombre:str(s.nombre, 'el nombre del estudiante', 140), dni:digits(s.dni, 'el DNI del estudiante', 8), nivel, grado, procedencia:str(s.procedencia, 'el colegio de procedencia', 160, true) };
   });
   if (new Set(estudiantes.map(s => s.dni)).size !== estudiantes.length) fail('Hay estudiantes con el mismo DNI en este formulario.');

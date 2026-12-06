@@ -6,6 +6,7 @@ const count = $('#count');
 const students = $('#students');
 const drafts = { nuevo: [], promovido: [] };
 const grades = {
+  Kinder: ['I', 'II', 'III'],
   Primaria: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
   Secundaria: ['1.º', '2.º', '3.º', '4.º', '5.º']
 };

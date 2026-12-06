@@ -8,6 +8,7 @@ export function pensionFor(total,index,month) {
   if(total===2&&index===0&&month===9)return 'S/ 480.00';
   return ['S/ 500.00','S/ 470.00','S/ 450.00'][index];
 }
+const gradeLabel=s=>s.nivel==='Kinder'?`Kinder ${s.grado}`:`${s.grado} ${s.nivel}`;
 export function createPdf(data) {
   return new Promise((resolve,reject)=>{
     const doc=new PDFDocument({size:'A4',margin:0,autoFirstPage:false,info:{Title:'Ficha familiar de matrícula 2027'}});
@@ -43,7 +44,7 @@ export function createPdf(data) {
       bar('DATOS ESTUDIANTE',66,BLUE,128);
       siblings.forEach((s,i)=>{const y=100+i*28;
         field('Apellidos y nombres',s.nombre,x,y,345,94);
-        field('Grado',`${s.grado} ${s.nivel}`,386,y,79,28);
+        field('Grado',gradeLabel(s),386,y,79,28);
         field('DNI',s.dni,472,y,89,22);
       });
       const familyTop=108+n*28;bar('DATOS MADRE/PADRE Y/O APODERADO',familyTop);
@@ -63,7 +64,7 @@ export function createPdf(data) {
         const rows=[['2027','MONTO','B/V','OPERACIÓN','F/OPERACIÓN'],['INSCRIPCIÓN',data.tipo==='nuevo'?'S/ 250.00':'No aplica','B01-','',''],['MATRÍCULA','S/ 450.00','B01-','',''],...MONTHS.map((m,i)=>[m,pensionFor(1,0,i),'B01-','',''])];
         bottom=table(paymentTop+32,[78,90,85,143,131],rows,(r,c)=>r===0?GREEN:c===0?(r<=2?GREEN:BLUE):'#fff');
       }else{
-        const fees=[['2027','MONTO','B/V','OPERACIÓN','F/OPERACIÓN','GRADO'],...siblings.map(s=>['INSCRIPCIÓN',data.tipo==='nuevo'?'S/ 250.00':'No aplica','B01-','','',`${s.grado} ${s.nivel}`]),['MATRÍCULA','S/ 450.00','B01-','','','']];
+        const fees=[['2027','MONTO','B/V','OPERACIÓN','F/OPERACIÓN','GRADO'],...siblings.map(s=>['INSCRIPCIÓN',data.tipo==='nuevo'?'S/ 250.00':'No aplica','B01-','','',gradeLabel(s)]),['MATRÍCULA','S/ 450.00','B01-','','','']];
         const feesBottom=table(paymentTop+32,[78,78,62,98,94,117],fees,(r,c)=>r===0||c===0?GREEN:'#fff');
         const moneyWidth=n===3?58:85,receiptWidth=55,remaining=w-78-n*(moneyWidth+receiptWidth);
         const widths=[78,...siblings.flatMap(()=>[moneyWidth,receiptWidth]),remaining/2,remaining/2];
