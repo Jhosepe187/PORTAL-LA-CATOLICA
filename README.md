@@ -68,7 +68,7 @@ La [documentación oficial de DNI](https://dniruc.apisperu.com/doc#tag/dni) incl
 
 ## WhatsApp y PDF familiar
 
-**Enviar matrícula** funciona con un solo clic: guarda los datos en Google Sheets y, en cuanto Google confirma el registro, entrega la ficha PDF para enviarla al chat del colegio **+51 901 648 212**. Si Google no confirma el registro, no se entrega la ficha. Todo el envío ocurre en el navegador de la familia, así que funciona igual en `localhost` y publicado en Vercel; el servidor no abre navegadores ni guarda sesiones de WhatsApp.
+**Enviar matrícula** funciona con un solo clic: guarda los datos en Google Sheets y, en cuanto Google confirma el registro, entrega la ficha PDF para enviarla al chat del colegio **+51 994 384 050**. Si Google no confirma el registro, no se entrega la ficha. Todo el envío ocurre en el navegador de la familia, así que funciona igual en `localhost` y publicado en Vercel; el servidor no abre navegadores ni guarda sesiones de WhatsApp.
 
 - **Computadora:** la ficha se descarga como `matricula-2027-<nombre-del-alumno>.pdf` y aparece un **cuadro flotante** con las instrucciones («En el chat del colegio, adjunta … (clip › Documento) y pulsa Enviar»), el nombre del archivo y el botón **Enviar a WhatsApp**, que abre el chat del colegio (WhatsApp Web o la aplicación) con el mensaje escrito. Es un enlace normal, así que el navegador no lo bloquea.
 - **Celular o tablet:** se abre directamente el menú **Compartir** del dispositivo con la ficha adjunta. Si el celular exige un toque más, aparece el mismo cuadro flotante con **Enviar a WhatsApp**, que vuelve a abrir el menú Compartir.

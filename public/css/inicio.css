@@ -164,3 +164,7 @@ html.js:not(.is-ready) :is(.home-bg,.home-aura,.kid img,.line::before,.line-text
   .home-headline{--u:calc(100cqw / 860);left:calc(-40 * var(--u))}
   .home .choices{grid-template-columns:1fr 1fr;max-width:640px}
 }
+
+/* La Católica: la foto de los alumnos tiene fondo azul, así que se difumina en los bordes. */
+.kid-front{left:0;top:calc(136 * var(--u));width:calc(480 * var(--u))}
+.kid-front img{filter:none;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 66%,#000 58%,transparent 80%);mask-image:radial-gradient(ellipse 62% 78% at 50% 66%,#000 58%,transparent 80%)}

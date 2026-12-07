@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {JSDOM} from 'jsdom';
 
-const CHAT = /^https:\/\/wa\.me\/51901648212\?text=/;
+const CHAT = /^https:\/\/wa\.me\/51994384050\?text=/;
 const DOWNLOADED = /Envía la ficha por WhatsApp para terminar/;
 const FILE = 'matricula-2027-estudiante-1.pdf';
 
@@ -152,7 +152,7 @@ test('si el celular pide otro toque, el cuadro ofrece Enviar a WhatsApp con el m
   assert.equal(dialog(doc).open, true);
   assert.equal(doc.querySelector('#whatsapp-share').hidden, false);
   assert.equal(doc.querySelector('#whatsapp-open').hidden, true);
-  assert.match(doc.querySelector('#whatsapp-help').textContent, /elige el chat del colegio \(\+51 901 648 212\)/);
+  assert.match(doc.querySelector('#whatsapp-help').textContent, /elige el chat del colegio \(\+51 994 384 050\)/);
   doc.querySelector('#whatsapp-share').click();
   await waitFor(doc, /Confirma el envío/);
   assert.equal(nativeShares.length, 1);

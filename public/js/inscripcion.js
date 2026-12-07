@@ -261,9 +261,9 @@ async function request(path, data, headers = {}) {
 // - Computadora (o sin «compartir archivos»): se descarga el PDF y un cuadro flotante
 //   explica cómo adjuntarlo y ofrece el botón que abre el chat del colegio.
 // WhatsApp nunca envía nada solo: el usuario confirma el envío en su aplicación.
-const SCHOOL_PHONE_LABEL = '+51 901 648 212';
+const SCHOOL_PHONE_LABEL = '+51 994 384 050';
 const WHATSAPP_MESSAGE = 'Hola, adjunto la ficha de matrícula 2027 con los datos completos.';
-const WHATSAPP_CHAT_URL = 'https://wa.me/51901648212?text=' + encodeURIComponent(WHATSAPP_MESSAGE);
+const WHATSAPP_CHAT_URL = 'https://wa.me/51994384050?text=' + encodeURIComponent(WHATSAPP_MESSAGE);
 const LABEL_SUBMIT = 'Enviar matrícula';
 const LABEL_SEND = 'Enviar a WhatsApp';
 const whatsappDialog = $('#whatsapp');
