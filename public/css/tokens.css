@@ -1,0 +1,60 @@
+/* Tokens de la guía de estilos de La Católica (valores de la landing oficial). */
+:root {
+  /* Color */
+  --navy-900: #002559;
+  --navy-800: #00366C;
+  --navy-100: #C8D6E8;
+  --blue-600: #0070B7;
+  --blue-500: #3696D8;
+  --sky-500: #00A8E4;
+  --gold-500: #F1B300;
+  --gold-100: #FFF4D1;
+  --gold-700: #7A4F00;
+  --red-600: #DE0612;
+  --error: #B3000B;
+  --whatsapp: #25D366;
+  --surface: #FFFFFF;
+  --surface-soft: #EEF4FB;
+  --surface-tint: #E3EFFA;
+  --ink: var(--navy-800);          /* 10.8:1 sobre blanco */
+  --ink-muted: #4A5F7E;            /* 5.8:1 sobre blanco */
+  --line: #C9D7EA;
+  --line-strong: #5C7193;
+  --on-dark: #FFFFFF;
+  --focus-ring: var(--gold-500);
+
+  /* Tipografía */
+  --font-display: 'Bitter', Georgia, serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-hero: clamp(3rem, 7.4vw, 5.75rem);   /* 92 */
+  --fs-sec: clamp(2.125rem, 4.4vw, 3.5rem); /* 56 */
+  --fs-h1: clamp(1.875rem, 3.6vw, 3rem);    /* 48 */
+  --fs-h3: clamp(1.375rem, 2vw, 1.625rem);  /* 26 */
+  --fs-h4: 1.25rem;                         /* 20 */
+
+  /* Espacio y forma */
+  --container: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-icon: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Sombras azuladas */
+  --shadow-sm: 0 2px 8px rgba(0, 37, 89, .08);
+  --shadow-card: 0 14px 34px -24px rgba(0, 37, 89, .5);
+  --shadow-md: 0 10px 28px rgba(0, 37, 89, .14);
+  --shadow-gold: 0 10px 28px -10px rgba(241, 179, 0, .65);
+  --shadow-form: 0 40px 80px rgba(0, 18, 46, .35);
+  --shadow-glow: 0 0 18px rgba(54, 150, 216, .55);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --d-press: 160ms;
+  --d-ui: 220ms;
+  --d-fill: 320ms;
+}

@@ -2,132 +2,410 @@
 <html lang="es-PE">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1d2e57">
-  <title>Matrículas 2027 · La Católica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#002559">
+  <meta name="description" content="Reserve la vacante 2027 de su hijo en La Católica: un mismo currículo de Inicial a 5.º de Secundaria, en Cajamarca.">
+  <title>Continuidad 2027 · La Católica</title>
   <link rel="icon" href="assets/img/icono.png">
-  <link rel="stylesheet" href="css/estilos.css">
-  <link rel="stylesheet" href="css/integraciones.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/inicio.css">
-  <link rel="preload" as="image" href="assets/img/alumnos-lectura.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/matriculas-2027.webp">
-  <script src="js/inicio.js" defer></script>
-  <script src="js/inscripcion.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="preload" as="image" href="assets/img/fondo.webp">
+  <script src="js/etapas.js" defer></script>
+  <script src="js/landing.js" defer></script>
+  <script src="js/reserva.js" defer></script>
 </head>
 <body>
-<div class="loader" id="loader" role="status" aria-live="polite">
-  <div class="loader-inner">
-    <img class="loader-crest" src="assets/img/logo.webp" alt="" width="520" height="520">
-    <p class="loader-name">Colegio <b>La Católica</b></p>
-    <div class="loader-bar" aria-hidden="true"><span id="loader-fill"></span></div>
-    <span class="sr-only">Cargando el portal de matrículas</span>
-  </div>
-</div>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-  <symbol id="person" viewBox="0 0 24 24"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m3-14v6m-3-3h6"/></symbol>
-  <symbol id="cap" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zm4 3v5q6 5 12 0v-5m4-3v8"/></symbol>
-  <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
-  <symbol id="sheet" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 11h8v7H8zm0 3.5h8M12 11v7"/></symbol>
-  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h7M8.5 8.5h4"/></symbol>
-  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-path" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.4C20 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16v-4m4 4V8m4 8v-6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2Zm0 0v14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4m8-4v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0m3-6h3m-3 3h3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.5Z"/><path d="M9 9.2c.2 2.6 2.6 5.2 5.4 5.6l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8Z"/></symbol>
 </defs></svg>
-<header><div class="school"><img src="assets/img/logo.webp" alt="" width="520" height="520"><span>La Católica</span></div><span class="portal">Portal de inscripciones</span></header>
+
+<a class="skip" href="#reserva">Ir al formulario de reserva</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="La Católica, ir al inicio">
+      <img src="assets/img/logo.webp" alt="" width="520" height="520">
+      <span><b>La Católica</b><small>Institución Educativa Privada</small></span>
+    </a>
+    <nav class="header-nav" aria-label="Secciones">
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#razones">Por qué quedarse</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#reserva"><span>Reservar vacante</span></a>
+  </div>
+</header>
+
 <main>
-  <section id="home" class="home" aria-labelledby="title">
-    <div class="home-bg" aria-hidden="true"></div>
-    <div class="home-stage">
-      <div class="home-scene" data-tilt="scene">
-        <div class="home-aura" data-layer="aura" aria-hidden="true"></div>
-        <div class="kid kid-back" data-layer="back"><img src="assets/img/alumno-frente.webp" alt="" width="484" height="1300"></div>
-        <div class="kid kid-front" data-layer="front"><img src="assets/img/alumnos-lectura.webp" alt="Estudiantes del colegio La Católica leyendo juntos con su uniforme" width="762" height="1300" fetchpriority="high"></div>
+  <!-- PORTADA: el selector de grado es la puerta al formulario -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-photo" aria-hidden="true"></div>
+    <span class="deco ring ring--hero" aria-hidden="true"></span>
+    <span class="deco disc disc--hero" aria-hidden="true"></span>
+    <span class="deco dot dot--hero" aria-hidden="true"></span>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow--dark" data-reveal>Continuidad 2027</p>
+        <h1 class="hero-title" id="hero-title" data-reveal style="--d:60ms">Sigamos<br>creciendo<br><em>juntos</em></h1>
+        <p class="hero-lead" data-reveal style="--d:120ms">Su hijo ya tiene aquí su camino: un mismo currículo de Inicial a 5.º de Secundaria, profesores que lo conocen y amigos de siempre. Reserve hoy su vacante 2027.</p>
+        <div class="hero-actions" data-reveal style="--d:170ms">
+          <a class="btn btn--primary" href="#reserva"><span>Reservar vacante 2027</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#razones"><span>Ver por qué quedarse</span></a>
+        </div>
+        <p class="countdown" id="countdown" data-reveal style="--d:220ms" hidden><svg class="icon"><use href="#i-calendar"/></svg><span><b id="countdown-days">0 días</b> para el 1 de enero, cuando se abren las vacantes para estudiantes nuevos.</span></p>
       </div>
-      <div class="home-headline" data-tilt="title">
-        <h1 id="title"><img data-layer="text" src="assets/img/matriculas-2027.webp" alt="Portal de Matrículas 2027" width="1500" height="530"></h1>
+
+      <div class="picker" id="picker" data-reveal style="--d:140ms">
+        <p class="eyebrow">Su próximo año</p>
+        <h2 class="picker-title" id="picker-title">¿En qué grado está su hijo hoy?</h2>
+        <fieldset class="picker-grades" aria-labelledby="picker-title">
+          <div class="chip-group"><span class="chip-label">Inicial</span><div class="chips" data-etapa-grupo="Inicial"></div></div>
+          <div class="chip-group"><span class="chip-label">Primaria</span><div class="chips" data-etapa-grupo="Primaria"></div></div>
+          <div class="chip-group"><span class="chip-label">Secundaria</span><div class="chips" data-etapa-grupo="Secundaria"></div></div>
+        </fieldset>
+        <div class="picker-result" id="picker-result" aria-live="polite">
+          <p class="picker-kicker" id="picker-kicker">Elija su grado actual</p>
+          <p class="picker-value" id="picker-value">y le mostramos su camino en 2027</p>
+          <p class="picker-note" id="picker-note">Toque un grado: verá a qué grado pasa y cuánto le queda de su trayectoria en La Católica.</p>
+          <div class="progress" aria-hidden="true"><span id="picker-progress"></span></div>
+          <p class="progress-caption" id="picker-caption">14 grados, un mismo currículo</p>
+        </div>
+        <button type="button" class="btn btn--navy btn--block" id="picker-cta" disabled><span id="picker-cta-label">Reservar vacante 2027</span><svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
-      <div class="home-brand"><img src="assets/img/logo.webp" alt="Colegio La Católica" width="520" height="520"></div>
-      <div class="home-actions">
-        <h2>¿A quién vas a inscribir?</h2>
-        <div class="choices">
-          <button id="new"><svg><use href="#person"/></svg><span><strong>Alumno nuevo</strong><small>Inscripción y matrícula</small></span><svg class="arrow"><use href="#arrow"/></svg></button>
-          <button id="returning"><svg><use href="#cap"/></svg><span><strong>Alumno promovido</strong><small>Solo matrícula</small></span><svg class="arrow"><use href="#arrow"/></svg></button>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 56 C 380 -14, 900 36, 1440 76 L1440 140 L0 140 Z" fill="#F1B300"/><path d="M0 82 C 380 12, 900 62, 1440 100 L1440 140 L0 140 Z" fill="#DE0612"/><path d="M0 92 C 380 30, 900 76, 1440 122 L1440 140 L0 140 Z" fill="#002559"/></svg>
+  </section>
+
+  <!-- CIFRAS -->
+  <section class="facts" aria-label="La Católica en cifras">
+    <div class="container facts-grid">
+      <div class="fact" data-reveal><b>14</b><span>grados con un mismo currículo, de 3 años a 5.º de Secundaria</span></div>
+      <div class="fact" data-reveal style="--d:50ms"><b>2005</b><span>formando familias en Cajamarca, con autorización de la DRE</span></div>
+      <div class="fact" data-reveal style="--d:90ms"><b>24</b><span>estudiantes por aula en Primaria y Secundaria</span></div>
+      <div class="fact" data-reveal style="--d:120ms"><b>1</b><span>psicólogo por nivel y una hora semanal de tutoría</span></div>
+    </div>
+  </section>
+
+  <!-- TRAYECTORIA: un mismo currículo -->
+  <section class="section trajectory" id="trayectoria" aria-labelledby="trayectoria-title">
+    <span class="ghost" aria-hidden="true">CURRÍCULO</span>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Un mismo currículo</p>
+        <h2 class="h-sec" id="trayectoria-title" data-reveal style="--d:50ms">Toda su línea académica, en <mark>un solo lugar</mark></h2>
+        <p class="lead" data-reveal style="--d:100ms">En La Católica, lo que aprende en Inicial prepara la Primaria, y la Primaria prepara la Secundaria. Cambiar de colegio a mitad del camino es empezar otro plan de estudios. Toque cada grado para recorrer la etapa.</p>
+      </div>
+
+      <div class="track-card" data-reveal style="--d:140ms">
+        <p class="track-summary" id="track-summary" aria-live="polite">Elija el grado de su hijo en la portada y verá aquí cuánto camino le queda.</p>
+        <div class="track-scroll">
+          <div class="track" id="track" role="group" aria-label="Los 14 grados de La Católica">
+            <div class="track-bands" aria-hidden="true">
+              <span class="band band--inicial">Inicial</span>
+              <span class="band band--primaria">Primaria</span>
+              <span class="band band--secundaria">Secundaria</span>
+            </div>
+            <div class="track-line" aria-hidden="true"><span id="track-fill"></span></div>
+            <div class="track-nodes" id="track-nodes"></div>
+          </div>
+        </div>
+        <div class="stage" id="stage" aria-live="polite">
+          <div class="stage-copy">
+            <p class="eyebrow" id="stage-eyebrow">Etapa 1 de 14</p>
+            <h3 class="stage-title" id="stage-title">Inicial 3 años</h3>
+            <p class="stage-focus" id="stage-focus"></p>
+          </div>
+          <ul class="stage-facts">
+            <li><svg class="icon"><use href="#i-clock"/></svg><span id="stage-horario"></span></li>
+            <li><svg class="icon"><use href="#i-book"/></svg><span id="stage-horas"></span></li>
+            <li><svg class="icon"><use href="#i-users"/></svg><span id="stage-aula"></span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
-  <section id="registration" hidden aria-labelledby="form-title">
-    <div class="form-top"><button type="button" id="back">← Volver al inicio</button><img src="assets/img/matriculas-2027.webp" alt="Matrículas 2027" width="1500" height="530"></div>
-    <form id="enrollment" novalidate>
-      <div class="intro"><p id="payment"></p><h1 id="form-title" tabindex="-1"></h1><p>Completa los datos del estudiante, de la madre y del padre.</p></div>
-      <div id="students"></div>
-      <section class="section" aria-label="Datos de la madre y del padre">
-        <div id="primary"></div>
-        <div id="secondary"></div>
-        <div class="grid"><label>Correo electrónico<input name="correo" type="email" required autocomplete="email"></label><label>Ocupación (opcional)<input name="ocupacion"></label><label id="address-field" class="wide" hidden>Dirección actual<input name="direccion" autocomplete="street-address" disabled maxlength="200"><small>Ingresa la dirección actual del domicilio para completar la ficha.</small></label></div>
-      </section>
-      <div class="consent"><label class="check"><input type="checkbox" name="consentimiento" required><span>He leído y autorizo el tratamiento de mis datos personales y los de los estudiantes, conforme a la <button type="button" class="link" data-open="privacy">Ley N.° 29733, Ley de Protección de Datos Personales</button>.</span></label></div>
-      <div class="action-area"><p>Envía la matrícula para registrarla en el colegio. Después confirmarás tu matrícula por WhatsApp.</p><div class="actions">
-        <button class="submit raised" type="submit"><svg><use href="#sheet"/></svg><span id="submit-label">Enviar matrícula</span></button>
-      </div><p id="status" role="status"></p></div>
-      <div id="delivery" hidden>Matrícula registrada. <a id="whatsapp-chat" target="_blank" rel="noopener">Confirmar por WhatsApp</a></div>
-    </form>
+
+  <!-- LOS GRANDES SALTOS -->
+  <section class="section section--soft leaps" aria-labelledby="saltos-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Los pasos que más cuentan</p>
+        <h2 class="h-sec" id="saltos-title" data-reveal style="--d:50ms">Los grandes cambios, con <mark>quienes ya lo conocen</mark></h2>
+        <p class="lead" data-reveal style="--d:100ms">Pasar a Primaria o a Secundaria es un cambio grande. Hacerlo en el mismo colegio le da a su hijo algo que ningún otro lugar puede darle el primer día: lo conocen.</p>
+      </div>
+      <div class="leaps-grid">
+        <article class="leap" data-reveal>
+          <div class="leap-head"><span class="leap-from">5 años</span><svg class="icon"><use href="#i-arrow"/></svg><span class="leap-to">1.º grado</span></div>
+          <h3 class="h3">De Inicial a Primaria</h3>
+          <div class="leap-cols">
+            <div><p class="leap-label">Lo que cambia</p><ul class="ticks">
+              <li>Pasa de 25 a 36 horas semanales, de 8:00 a.m. a 1:40 p.m.</li>
+              <li>Matemática, comunicación, ciencias, inglés y tecnología.</li>
+              <li>Aulas de 24 estudiantes.</li>
+            </ul></div>
+            <div><p class="leap-label">Lo que se queda</p><ul class="ticks ticks--gold">
+              <li>Lo que aprendió en Inicial es la base de 1.º grado.</li>
+              <li>Sus amigos, su comunidad y su fe.</li>
+              <li>Un equipo que ya sabe cómo aprende.</li>
+            </ul></div>
+          </div>
+          <button type="button" class="btn btn--outline" data-etapa="i5"><span>Reservar para 1.º grado</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+        <article class="leap" data-reveal style="--d:70ms">
+          <div class="leap-head"><span class="leap-from">6.º grado</span><svg class="icon"><use href="#i-arrow"/></svg><span class="leap-to">1.º año</span></div>
+          <h3 class="h3">De Primaria a Secundaria</h3>
+          <div class="leap-cols">
+            <div><p class="leap-label">Lo que cambia</p><ul class="ticks">
+              <li>41 horas semanales, de 7:15 a.m. a 1:40 p.m.</li>
+              <li>Pensamiento científico, emprendimiento y tecnología.</li>
+              <li>Cinco años rumbo a los exámenes Cambridge English.</li>
+            </ul></div>
+            <div><p class="leap-label">Lo que se queda</p><ul class="ticks ticks--gold">
+              <li>Su historial completo de notas y asistencia en Cubicol.</li>
+              <li>Tutoría semanal y un psicólogo en el nivel.</li>
+              <li>Sus compañeros de toda la vida.</li>
+            </ul></div>
+          </div>
+          <button type="button" class="btn btn--outline" data-etapa="p6"><span>Reservar para 1.º de Secundaria</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAZONES -->
+  <section class="section reasons" id="razones" aria-labelledby="razones-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Dios, virtud y sabiduría</p>
+        <h2 class="h-sec" id="razones-title" data-reveal style="--d:50ms">¿Por qué quedarse en <mark>La Católica</mark>?</h2>
+        <p class="lead" data-reveal style="--d:100ms">Seis razones para que su hijo termine aquí lo que empezó aquí.</p>
+      </div>
+      <div class="reasons-grid">
+        <article class="card" data-reveal><span class="card-icon"><svg class="icon"><use href="#i-path"/></svg></span><h3 class="h4">Un mismo currículo</h3><p>Un plan de estudios pensado de los 3 a los 16 años: sin temas repetidos ni vacíos al cambiar de grado.</p></article>
+        <article class="card" data-reveal style="--d:50ms"><span class="card-icon"><svg class="icon"><use href="#i-heart"/></svg></span><h3 class="h4">Lo conocen por su nombre</h3><p>Docentes, tutores y un psicólogo por nivel que acompañan a su hijo, con una hora semanal de tutoría.</p></article>
+        <article class="card" data-reveal style="--d:90ms"><span class="card-icon"><svg class="icon"><use href="#i-globe"/></svg></span><h3 class="h4">Inglés en todos los grados</h3><p>Una ruta continua de inglés rumbo a los exámenes Cambridge English, en un colegio de referencia Google for Education.</p></article>
+        <article class="card" data-reveal style="--d:40ms"><span class="card-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3 class="h4">Su historial, completo</h3><p>Notas, asistencia y comunicados al día en Cubicol. Toda su trayectoria en un solo registro.</p></article>
+        <article class="card" data-reveal style="--d:80ms"><span class="card-icon"><svg class="icon"><use href="#i-users"/></svg></span><h3 class="h4">Su comunidad y su fe</h3><p>Formación integral con identidad cristiana, capilla de oración y amigos con quienes crece desde pequeño.</p></article>
+        <article class="card" data-reveal style="--d:120ms"><span class="card-icon"><svg class="icon"><use href="#i-star"/></svg></span><h3 class="h4">Refuerzo y talleres</h3><p>Reforzamiento académico durante todo el año y talleres de deporte, música y arte para descubrir sus talentos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEDARSE O CAMBIAR -->
+  <section class="section section--dark compare" aria-labelledby="compare-title">
+    <span class="deco ring ring--compare" aria-hidden="true"></span>
+    <div class="container compare-grid">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--dark" data-reveal>Quedarse o cambiar</p>
+        <h2 class="h-sec" id="compare-title" data-reveal style="--d:50ms">Lo que su hijo <em>conserva</em> al quedarse</h2>
+        <p class="lead" data-reveal style="--d:100ms">Cambiar de colegio no es solo cambiar de aula. Compare los dos caminos.</p>
+      </div>
+      <div class="compare-card" data-reveal style="--d:120ms">
+        <div class="seg" role="tablist" aria-label="Comparar caminos" id="seg">
+          <button type="button" role="tab" id="tab-queda" aria-selected="true" aria-controls="panel-queda" data-tab="queda">Si se queda</button>
+          <button type="button" role="tab" id="tab-cambia" aria-selected="false" aria-controls="panel-cambia" data-tab="cambia" tabindex="-1">Si cambia de colegio</button>
+          <div class="seg-active" aria-hidden="true"><span>Si se queda</span><span>Si cambia de colegio</span></div>
+        </div>
+        <ul class="compare-list compare-list--yes" id="panel-queda" role="tabpanel" aria-labelledby="tab-queda">
+          <li><svg class="icon"><use href="#i-check"/></svg>Continúa el mismo plan de estudios, sin vacíos ni repeticiones.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Sus profesores, su tutor y su psicólogo ya saben cómo aprende.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Conserva a sus amigos y a su comunidad.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Su historial de notas y asistencia sigue completo en Cubicol.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Sigue su ruta de inglés hacia Cambridge English.</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>Sin trámites de traslado: solo reserve su vacante.</li>
+        </ul>
+        <ul class="compare-list compare-list--no" id="panel-cambia" role="tabpanel" aria-labelledby="tab-cambia" hidden>
+          <li><svg class="icon"><use href="#i-x"/></svg>Otro plan de estudios: temas que se repiten y otros que faltan.</li>
+          <li><svg class="icon"><use href="#i-x"/></svg>Un equipo nuevo que recién empieza a conocerlo.</li>
+          <li><svg class="icon"><use href="#i-x"/></svg>Empezar de cero con compañeros nuevos.</li>
+          <li><svg class="icon"><use href="#i-x"/></svg>Su historial se queda atrás y empieza un registro nuevo.</li>
+          <li><svg class="icon"><use href="#i-x"/></svg>Otro programa de inglés, con otro punto de partida.</li>
+          <li><svg class="icon"><use href="#i-x"/></svg>Trámites de traslado y un periodo de adaptación.</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#reserva"><span>Quedarse en La Católica</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Continuidad 2027</span><i></i><span>Un mismo currículo</span><i></i><span>De Inicial a Secundaria</span><i></i><span>Dios, virtud y sabiduría</span><i></i>
+    <span>Continuidad 2027</span><i></i><span>Un mismo currículo</span><i></i><span>De Inicial a Secundaria</span><i></i><span>Dios, virtud y sabiduría</span><i></i>
+  </div></div>
+
+  <!-- FORMULARIO DE RESERVA (usa el mismo servidor y Google Sheet de matrículas) -->
+  <section class="section section--gradient reserve" id="reserva" aria-labelledby="reserva-title">
+    <span class="deco disc disc--reserve" aria-hidden="true"></span>
+    <div class="container reserve-grid">
+      <div class="reserve-copy">
+        <p class="eyebrow eyebrow--dark">Reserva 2027</p>
+        <h2 class="h-sec" id="reserva-title">Reserve hoy la vacante de <em>su hijo</em></h2>
+        <p class="lead">Tres pasos y unos tres minutos. Al terminar, confirme por WhatsApp y el colegio se comunicará con usted.</p>
+        <p class="reserve-have">Tenga a la mano</p>
+        <ul class="reserve-list">
+          <li><svg class="icon"><use href="#i-id"/></svg>DNI del estudiante</li>
+          <li><svg class="icon"><use href="#i-phone"/></svg>DNI y celular de la madre y del padre</li>
+          <li><svg class="icon"><use href="#i-mail"/></svg>Un correo electrónico de la familia</li>
+        </ul>
+        <p class="reserve-alt">¿Prefiere hacerlo por WhatsApp? Escríbanos al <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/51944795791">944 795 791</a>.</p>
+      </div>
+
+      <form class="reserve-card" id="reserva-form" novalidate data-step="1">
+        <ol class="stepper" aria-label="Pasos de la reserva">
+          <li data-step="1" aria-current="step"><span>1</span>Estudiante</li>
+          <li data-step="2"><span>2</span>Familia</li>
+          <li data-step="3"><span>3</span>Confirmar</li>
+        </ol>
+        <div class="stepper-bar" aria-hidden="true"><span id="stepper-fill"></span></div>
+
+        <div class="step" data-step="1" role="group" aria-labelledby="step1-title">
+          <h3 class="step-title" id="step1-title" tabindex="-1">¿A quién reserva la vacante?</h3>
+          <p class="step-help">Elija el grado que cursa este 2026: calculamos el grado de 2027.</p>
+          <div id="students"></div>
+          <button type="button" class="add-student" id="add-student"><svg class="icon"><use href="#i-plus"/></svg>Agregar otro hijo o hija</button>
+          <div class="step-actions"><button type="button" class="btn btn--primary" data-next><span>Continuar</span><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+
+        <div class="step" data-step="2" role="group" aria-labelledby="step2-title" hidden>
+          <h3 class="step-title" id="step2-title" tabindex="-1">Datos de la familia</h3>
+          <p class="step-help">Con el DNI completamos los nombres de la madre y del padre.</p>
+          <div id="primary"></div>
+          <div id="secondary"></div>
+          <div class="grid">
+            <label class="field">Correo electrónico<input name="correo" type="email" required autocomplete="email" maxlength="200"></label>
+            <label class="field">Dirección actual<input name="direccion" required autocomplete="street-address" maxlength="200"></label>
+          </div>
+          <div class="step-actions">
+            <button type="button" class="btn btn--text" data-back>Atrás</button>
+            <button type="button" class="btn btn--primary" data-next><span>Continuar</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <div class="step" data-step="3" role="group" aria-labelledby="step3-title" hidden>
+          <h3 class="step-title" id="step3-title" tabindex="-1">Revise y confirme</h3>
+          <div class="summary" id="summary"></div>
+          <label class="check"><input type="checkbox" name="consentimiento" required><span>Acepto los <button type="button" class="link" data-open="terms">términos y condiciones</button> y autorizo el tratamiento de mis datos personales y los de mis hijos, conforme a la <button type="button" class="link" data-open="privacy">Ley N.° 29733</button>.</span></label>
+          <div class="step-actions action-area">
+            <button type="button" class="btn btn--text" data-back>Atrás</button>
+            <button class="btn btn--primary submit" type="submit"><span id="submit-label">Reservar vacante 2027</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+          <div id="delivery" class="delivery" hidden><svg class="icon"><use href="#i-check"/></svg><span>Vacante registrada. <a id="whatsapp-chat" target="_blank" rel="noopener">Confirmar por WhatsApp</a></span></div>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="section section--soft faq" id="preguntas" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>¿Tiene dudas?</p>
+        <h2 class="h-sec" id="faq-title" data-reveal style="--d:50ms">Preguntas <mark>frecuentes</mark></h2>
+      </div>
+      <div class="faq-list">
+        <details data-reveal><summary>¿Qué pasa cuando envío la reserva?</summary><div><p>Sus datos se registran en el colegio y se abre WhatsApp con un mensaje ya escrito para confirmar. La vacante y la matrícula se confirman por los canales oficiales del colegio.</p></div></details>
+        <details data-reveal style="--d:40ms"><summary>Tengo más de un hijo en el colegio, ¿lo hago dos veces?</summary><div><p>No. En el primer paso pulse «Agregar otro hijo o hija» y reserve a todos en el mismo envío.</p></div></details>
+        <details data-reveal style="--d:70ms"><summary>¿Este formulario tiene algún costo?</summary><div><p>No. El portal no recibe pagos. Los montos y las fechas de pago los informa el colegio por sus canales oficiales.</p></div></details>
+        <details data-reveal style="--d:100ms"><summary>Mi hijo termina 5.º de Secundaria este año</summary><div><p>Felicitaciones: completó su trayectoria en La Católica. Si tiene hermanos en el colegio, puede reservar su vacante aquí.</p></div></details>
+        <details data-reveal style="--d:120ms"><summary>¿Puedo hacerlo por WhatsApp o en el colegio?</summary><div><p>Sí. Escríbanos al 944 795 791 o acérquese a la secretaría, en Jr. Tarapacá 634, Cajamarca.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="prefooter" aria-labelledby="prefooter-title">
+    <div class="container prefooter-inner">
+      <div><p class="eyebrow eyebrow--navy">Le acompañamos</p><h2 class="h1" id="prefooter-title">¿Prefiere conversarlo?</h2><p>Cuéntenos cómo va su hijo y le ayudamos con su paso a 2027.</p></div>
+      <a class="btn btn--navy" href="https://wa.me/51944795791" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Escribir al 944 795 791</span></a>
+    </div>
   </section>
 </main>
-<footer><span>Matrículas escolares 2027</span><span class="legal-links"><button type="button" class="link" data-open="terms">Términos y condiciones</button><button type="button" class="link" data-open="privacy">Protección de datos</button></span><span><svg><use href="#pin"/></svg>Cajamarca, Perú</span></footer>
-<dialog id="quantity" aria-labelledby="count-title"><form id="quantity-form">
-  <button type="button" class="close" aria-label="Cerrar">×</button><div class="dialog-icon"><svg><use href="#person"/></svg></div><p class="route">Alumno nuevo</p>
-  <h2 id="count-title">¿Cuántos alumnos vas a inscribir?</h2><p>Cuenta al primer alumno y a sus hermanos. Si inscribes a uno solo, elige 1.</p>
-  <label for="count">Cantidad de alumnos</label><div class="stepper"><button id="less" type="button" aria-label="Restar un alumno">−</button><input id="count" type="number" min="1" max="50" step="1" value="1" required inputmode="numeric"><button id="more" type="button" aria-label="Sumar un alumno">+</button></div>
-  <button class="continue">Continuar al formulario <svg><use href="#arrow"/></svg></button>
-</form></dialog>
-<dialog id="terms" class="legal" aria-labelledby="terms-title"><form id="terms-form" method="dialog">
-  <div class="dialog-icon"><svg><use href="#sheet"/></svg></div><p class="route">Antes de empezar</p>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="brand brand--footer"><img src="assets/img/logo.webp" alt="" width="520" height="520"><span><b>La Católica</b><small>Dios, virtud y sabiduría</small></span></div>
+    <p><svg class="icon"><use href="#i-pin"/></svg>Jr. Tarapacá 634, Cajamarca, Perú</p>
+    <p class="legal-links"><button type="button" class="link" data-open="terms">Términos y condiciones</button><button type="button" class="link" data-open="privacy">Protección de datos</button></p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/51944795791" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 944 795 791"><svg class="icon"><use href="#i-chat"/></svg><span>Pregúntenos</span></a>
+
+<dialog id="terms" class="dialog legal" aria-labelledby="terms-title"><form method="dialog">
+  <button class="close" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+  <p class="eyebrow">Reserva 2027</p>
   <h2 id="terms-title">Términos y condiciones</h2>
   <div class="legal-text" tabindex="0">
-    <p>Este portal permite a madres, padres y apoderados registrar la inscripción y matrícula 2027 en el colegio La Católica (Cajamarca, Perú). Al usarlo aceptas lo siguiente:</p>
+    <p>Este portal permite a madres, padres y apoderados de estudiantes del colegio La Católica (Cajamarca, Perú) registrar la reserva de vacante y matrícula 2027. Al usarlo acepta lo siguiente:</p>
     <ol>
-      <li><b>Veracidad.</b> Declaras ser madre, padre o apoderado/a del estudiante, o contar con su autorización, y que los datos ingresados son verdaderos y completos.</li>
-      <li><b>El registro no garantiza la vacante.</b> El envío registra tu solicitud. La vacante y la matrícula se confirman por los canales oficiales del colegio.</li>
+      <li><b>Veracidad.</b> Declara ser madre, padre o apoderado/a del estudiante, o contar con su autorización, y que los datos ingresados son verdaderos y completos.</li>
+      <li><b>La reserva no reemplaza la matrícula.</b> El envío registra su solicitud. La vacante y la matrícula se confirman por los canales oficiales del colegio.</li>
       <li><b>Pagos.</b> Los montos y las fechas de pago los informa el colegio por sus canales oficiales. Este portal no recibe pagos ni emite comprobantes.</li>
-      <li><b>Confirmación por WhatsApp.</b> Al terminar el registro, el portal abre WhatsApp con un mensaje ya escrito para el chat del colegio (+51 994 384 050). El mensaje solo se envía cuando tú pulsas «Enviar» en WhatsApp.</li>
-      <li><b>Datos personales.</b> Tus datos y los de los estudiantes se tratan según la <button type="button" class="link" data-open="privacy">Ley N.° 29733, Ley de Protección de Datos Personales</button>. En el formulario se te pedirá tu autorización expresa.</li>
-      <li><b>Uso adecuado.</b> No ingreses datos de otras personas sin su autorización ni intentes alterar el funcionamiento del portal.</li>
+      <li><b>Confirmación por WhatsApp.</b> Al terminar el registro, el portal abre WhatsApp con un mensaje ya escrito para el chat del colegio (+51 944 795 791). El mensaje solo se envía cuando usted pulsa «Enviar» en WhatsApp.</li>
+      <li><b>Datos personales.</b> Sus datos y los de los estudiantes se tratan según la <button type="button" class="link" data-open="privacy">Ley N.° 29733, Ley de Protección de Datos Personales</button>. En el formulario se le pide su autorización expresa.</li>
+      <li><b>Uso adecuado.</b> No ingrese datos de otras personas sin su autorización ni intente alterar el funcionamiento del portal.</li>
       <li><b>Cambios.</b> El colegio puede actualizar estos términos. La versión vigente es siempre la publicada en este portal.</li>
     </ol>
   </div>
-  <label class="check"><input type="checkbox" id="terms-accept"> He leído y acepto los términos y condiciones</label>
-  <button class="continue" id="terms-continue" disabled>Aceptar y continuar <svg><use href="#arrow"/></svg></button>
+  <button class="btn btn--primary btn--block"><span>Entendido</span></button>
 </form></dialog>
-<dialog id="privacy" class="legal" aria-labelledby="privacy-title"><form method="dialog">
-  <button class="close" aria-label="Cerrar">×</button><p class="route">Ley N.° 29733</p>
+
+<dialog id="privacy" class="dialog legal" aria-labelledby="privacy-title"><form method="dialog">
+  <button class="close" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+  <p class="eyebrow">Ley N.° 29733</p>
   <h2 id="privacy-title">Protección de datos personales</h2>
   <div class="legal-text" tabindex="0">
     <p><b>Responsable.</b> Institución Educativa Privada «La Católica», Jr. Tarapacá 634, Cajamarca, Perú.</p>
-    <p><b>Datos que recopilamos.</b> De los estudiantes: apellidos y nombres, DNI, nivel, grado y colegio de procedencia. De los contactos: apellidos y nombres, DNI, parentesco, celular, correo electrónico, dirección y ocupación.</p>
-    <p><b>Finalidad.</b> Gestionar la inscripción y matrícula 2027 y comunicarnos con la familia sobre este proceso. No usamos los datos con fines publicitarios ni los vendemos.</p>
+    <p><b>Datos que recopilamos.</b> De los estudiantes: apellidos y nombres, DNI, nivel y grado. De los contactos: apellidos y nombres, DNI, parentesco, celular, correo electrónico y dirección.</p>
+    <p><b>Finalidad.</b> Gestionar la reserva de vacante y la matrícula 2027 y comunicarnos con la familia sobre este proceso. No usamos los datos con fines publicitarios ni los vendemos.</p>
     <p><b>Menores de edad.</b> Los datos de los estudiantes los proporciona y autoriza su madre, padre o apoderado/a.</p>
-    <p><b>Con quién se comparten.</b> Los registros se guardan en Google Sheets (Google), cuyos servidores pueden estar fuera del Perú. Para completar los nombres, el número de DNI se consulta a un proveedor de datos de identidad. El mensaje de confirmación llega al WhatsApp del colegio solo si tú lo envías, y su contenido queda sujeto a las condiciones de WhatsApp. El acceso a los registros queda restringido al personal autorizado del colegio.</p>
+    <p><b>Con quién se comparten.</b> Los registros se guardan en Google Sheets (Google), cuyos servidores pueden estar fuera del Perú. Para completar los nombres, el número de DNI se consulta a un proveedor de datos de identidad. El mensaje de confirmación llega al WhatsApp del colegio solo si usted lo envía, y su contenido queda sujeto a las condiciones de WhatsApp. El acceso a los registros queda restringido al personal autorizado del colegio.</p>
     <p><b>Conservación.</b> Los datos se conservan mientras dure el proceso y la relación educativa, y luego por los plazos que exige la ley.</p>
-    <p><b>Tus derechos.</b> Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos (derechos ARCO), y revocar tu autorización, escribiendo al WhatsApp del colegio +51 994 384 050 o en la secretaría. Si tu solicitud no es atendida, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
-    <p><b>Autorización.</b> Al marcar la casilla del formulario autorizas este tratamiento de forma libre, previa, expresa e informada, según la Ley N.° 29733 y su Reglamento. Sin esta autorización no podemos procesar la matrícula en línea, pero puedes realizarla en la secretaría del colegio.</p>
+    <p><b>Sus derechos.</b> Puede solicitar acceso, rectificación, cancelación u oposición al tratamiento de sus datos (derechos ARCO), y revocar su autorización, escribiendo al WhatsApp del colegio +51 944 795 791 o en la secretaría. Si su solicitud no es atendida, puede reclamar ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
+    <p><b>Autorización.</b> Al marcar la casilla del formulario autoriza este tratamiento de forma libre, previa, expresa e informada, según la Ley N.° 29733 y su Reglamento. Sin esta autorización no podemos procesar la reserva en línea, pero puede realizarla en la secretaría del colegio.</p>
   </div>
-  <button class="continue">Entendido</button>
+  <button class="btn btn--primary btn--block"><span>Entendido</span></button>
 </form></dialog>
-<dialog id="whatsapp" aria-labelledby="whatsapp-title" aria-describedby="whatsapp-help"><form method="dialog">
-  <button class="close" aria-label="Cerrar">×</button><div class="dialog-icon"><svg><use href="#check"/></svg></div><p class="route">Matrícula registrada</p>
-  <h2 id="whatsapp-title">Confirma tu matrícula por WhatsApp</h2>
-  <p id="whatsapp-help">Tus datos ya están guardados. Pulsa el botón: se abrirá WhatsApp con el mensaje escrito para el colegio (+51 994 384 050). Solo falta que pulses Enviar.</p>
-  <p class="whatsapp-message"><svg><use href="#chat"/></svg><span id="whatsapp-message"></span></p>
-  <a id="whatsapp-open" class="continue whatsapp-send" target="_blank" rel="noopener">Confirmar por WhatsApp <svg><use href="#arrow"/></svg></a>
+
+<dialog id="whatsapp" class="dialog" aria-labelledby="whatsapp-title" aria-describedby="whatsapp-help"><form method="dialog">
+  <button class="close" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+  <div class="success-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+  <p class="eyebrow">Vacante registrada</p>
+  <h2 id="whatsapp-title">Confirme su reserva por WhatsApp</h2>
+  <p id="whatsapp-help">Sus datos ya están guardados. Pulse el botón: se abrirá WhatsApp con el mensaje escrito para el colegio (+51 944 795 791). Solo falta que pulse Enviar.</p>
+  <p class="whatsapp-message"><span id="whatsapp-message"></span></p>
+  <a id="whatsapp-open" class="btn btn--whatsapp btn--block" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Confirmar por WhatsApp</span></a>
 </form></dialog>
-<template id="student-template"><fieldset class="section"><legend></legend><div class="grid">
-<label class="wide">Apellidos y nombres<input data-key="nombre" required></label><label>DNI<input data-key="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="Ingresa los 8 dígitos del DNI" required></label>
-<label>Nivel<select data-key="nivel" required><option value="">Selecciona el nivel</option><option>Kinder</option><option>Primaria</option><option>Secundaria</option></select></label><label>Grado al que ingresa<select data-key="grado" required disabled><option value="">Primero elige el nivel</option></select></label>
-<label class="wide">Colegio de procedencia (opcional)<input data-key="procedencia" maxlength="160"></label>
-</div></fieldset></template>
-<template id="contact-template"><fieldset class="contact"><legend></legend><input type="hidden" data-key="parentesco"><div class="grid"><label>DNI<input data-key="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" title="Ingresa los 8 dígitos del DNI" required autocomplete="off"></label><label>Celular<input data-key="celular" type="tel" inputmode="tel" pattern="[0-9]{9}" maxlength="9" title="Ingresa los 9 dígitos del celular" required></label><p class="lookup-status" role="status">Los nombres se completarán al ingresar los 8 dígitos del DNI.</p><output class="lookup-name" hidden></output><details class="manual-contact" hidden><summary>Completar nombres manualmente</summary><label>Apellidos y nombres<input data-key="nombre" maxlength="140"></label></details></div></fieldset></template>
+
+<template id="student-template"><fieldset class="student">
+  <legend>Datos del estudiante</legend>
+  <button type="button" class="remove" aria-label="Quitar a este estudiante" hidden><svg class="icon"><use href="#i-x"/></svg></button>
+  <div class="grid">
+    <label class="field wide">Apellidos y nombres del estudiante<input data-key="nombre" required maxlength="140" autocomplete="off"></label>
+    <label class="field">DNI del estudiante<input data-key="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" title="Ingrese los 8 dígitos del DNI" required autocomplete="off"></label>
+    <label class="field">Grado que cursa en 2026<select data-key="actual" required><option value="">Seleccione el grado</option></select></label>
+    <p class="next-grade wide" hidden><svg class="icon"><use href="#i-arrow"/></svg><span>En 2027 pasa a <b></b></span></p>
+  </div>
+</fieldset></template>
+<template id="contact-template"><fieldset class="contact"><legend></legend><input type="hidden" data-key="parentesco"><div class="grid"><label class="field">DNI<input data-key="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" title="Ingrese los 8 dígitos del DNI" required autocomplete="off"></label><label class="field">Celular<input data-key="celular" type="tel" inputmode="tel" pattern="[0-9]{9}" maxlength="9" title="Ingrese los 9 dígitos del celular" required></label><p class="lookup-status wide" role="status">Los nombres se completan al ingresar los 8 dígitos del DNI.</p><output class="lookup-name wide" hidden></output><details class="manual-contact wide" hidden><summary>Completar nombres manualmente</summary><label class="field">Apellidos y nombres<input data-key="nombre" maxlength="140"></label></details></div></fieldset></template>
 </body>
 </html>

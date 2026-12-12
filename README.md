@@ -1,6 +1,6 @@
 # Inscripciones y matrículas 2027
 
-Portal de matrículas 2027 del colegio **La Católica**: frontend, servidor Node.js, consulta de DNI con ApisPerú (RENIEC), registro en el Google Sheet existente y confirmación de la matrícula por WhatsApp. El portal **no genera PDF**: los datos se guardan solo en Google Sheets y la familia confirma por WhatsApp. Estilos: `public/css/estilos.css` (base y paleta), `integraciones.css` (formulario y diálogos) e `inicio.css` (portada).
+Página de **continuidad 2027** del colegio **La Católica**: convence a las familias de que sus hijos sigan en el colegio (sobre todo en los pasos de Inicial 5 años a 1.º de Primaria y de 6.º de Primaria a Secundaria) y les pide reservar la vacante 2027 con un formulario. Usa el mismo servidor Node.js, la consulta de DNI con ApisPerú (RENIEC), el registro en el Google Sheet existente y la confirmación por WhatsApp. El portal **no genera PDF**. Estilos según la guía de estilos de La Católica: `public/css/tokens.css` (colores, tipografía, sombras y movimiento) y `public/css/site.css` (página y formulario).
 
 ## Estructura del proyecto
 
@@ -9,13 +9,13 @@ Portal de matrículas 2027 del colegio **La Católica**: frontend, servidor Node
 ├── public/                    Frontend estático (lo único que publica el servidor)
 │   ├── index.html
 │   ├── css/
-│   │   ├── estilos.css        Base y paleta (azul marino, granate y dorado del logo)
-│   │   ├── integraciones.css  Formulario, contactos, textos legales y confirmación por WhatsApp
-│   │   └── inicio.css         Portada, pantalla de carga y animaciones
+│   │   ├── tokens.css         Tokens de la guía de estilos (navy, oro, rojo; Bitter y Poppins)
+│   │   └── site.css           Portada, secciones, formulario de reserva y diálogos
 │   ├── js/
-│   │   ├── inscripcion.js     Formulario, consulta DNI, envío y entrega por WhatsApp
-│   │   └── inicio.js          Pantalla de carga e inclinación 3D de la portada
-│   └── assets/img/            Logo, fondo, título y alumnos (WebP optimizados desde Elementos/)
+│   │   ├── etapas.js          Los 14 grados (Inicial 3 años a 5.º de Secundaria) y el grado siguiente
+│   │   ├── landing.js         Selector de grado, línea de trayectoria, comparador y animaciones
+│   │   └── reserva.js         Formulario en tres pasos, consulta DNI, envío y WhatsApp
+│   └── assets/img/            Logo, ícono y foto del colegio (WebP)
 ├── api/index.js               Entrada de Vercel (expone la app Express como función)
 ├── backend/                   Servidor Express: API, validación y consulta de DNI
 ├── google-apps-script/        Script que escribe en el Google Sheet
@@ -27,11 +27,17 @@ Portal de matrículas 2027 del colegio **La Católica**: frontend, servidor Node
 └── .env.example               Variables de entorno necesarias
 ```
 
-## Portada
+## Página de continuidad
 
-La portada sigue el diseño entregado "Matrículas 2027": foto del colegio teñida de azul marino, los tres alumnos a la izquierda, el logo LC arriba, el título 3D «Matrículas 2027» a la derecha y los botones granate **Alumno nuevo** y **Alumno promovido**. Al entrar se muestra una pantalla de carga con el progreso real de imágenes y fuente; luego los elementos aparecen escalonados. Con mouse o trackpad, los alumnos y el título se inclinan en 3D hacia el puntero. En pantallas táctiles o con “reducir movimiento” activado no hay inclinación, y con “reducir movimiento” tampoco hay animaciones. En celulares la portada se apila en vertical.
+Secciones, en orden: portada con el **selector de grado** («¿En qué grado está su hijo hoy?»), cifras del colegio, **línea de trayectoria** de los 14 grados («un mismo currículo»), los dos **grandes cambios** (5 años → 1.º grado y 6.º grado → 1.º año), seis **razones para quedarse**, el comparador **«Si se queda / Si cambia de colegio»**, marquesina, **formulario de reserva**, preguntas frecuentes, pre-footer y footer. El botón flotante de WhatsApp se aparta mientras se llena el formulario.
 
-Las imágenes salieron de los SVG de la carpeta `Elementos/` (que eran fotos de 4–10 MB incrustadas): se extrajeron, se les aplicó su máscara de transparencia y se exportaron a WebP (en total unos 600 KB). El título se recortó sin la cinta «Inicial • Primaria • Secundaria» que el diseño deja fuera. La tipografía Poppins se carga desde Google Fonts.
+- El selector calcula el grado 2027, pinta la trayectoria («le quedan N años») y su botón lleva al formulario con el grado ya elegido. Quien está en 5.º de Secundaria ve una felicitación y no puede reservar.
+- Los datos del colegio (horarios, horas semanales, tamaño de aulas, Cubicol, Cambridge English, psicólogo por nivel, desde 2005) salen de la landing oficial `la-catolica-landing.vercel.app`. La cuenta regresiva apunta al 1 de enero de 2027, cuando se abren las vacantes para estudiantes nuevos, y desaparece después.
+- Movimiento: curvas `ease-out` propias, botones que se hunden al presionar, apariciones al hacer scroll una sola vez, hover solo con mouse. Con «reducir movimiento» no hay desplazamientos ni marquesina.
+
+### Formulario de reserva
+
+Tres pasos: **Estudiante** (nombre, DNI y grado que cursa en 2026; hasta seis hijos), **Familia** (DNI y celular de la madre y del padre con autocompletado de nombres, correo y dirección) y **Confirmar** (resumen y aceptación de términos y Ley N.° 29733). Se envía a `POST /api/matriculas` con `tipo: 'promovido'` y el **grado 2027** de cada estudiante, así cada uno queda en la pestaña de su grado del Google Sheet, igual que una matrícula de alumno promovido. Inicial 3, 4 y 5 años corresponden a `Kinder I`, `II` y `III`. El servidor y el Apps Script no cambiaron.
 
 ## Ejecutar
 
@@ -66,28 +72,27 @@ Activar el plan de Consultas DNI/RUC en ApisPerú y configurar `APISPERU_TOKEN` 
 
 El servidor consulta `https://dniruc.apisperu.com/api/v1/dni/{dni}` con `Authorization: Bearer` y devuelve únicamente nombres y dirección, si existe. El frontend consulta al completar 8 dígitos, reutiliza resultados en memoria y descarta respuestas anteriores si el DNI cambió. El DNI se envía en el cuerpo del POST, no en la URL de la web. El endpoint tiene un límite adicional de 10 consultas por minuto por IP.
 
-La [documentación oficial de DNI](https://dniruc.apisperu.com/doc#tag/dni) incluye nombres y apellidos, **no dirección**. Por eso la dirección se solicita aparte después de la consulta; nunca se inventa ni se considera la dirección de una empresa obtenida por RUC como domicilio personal. Si falla la consulta o se agota el cupo gratuito, se ofrece completar los nombres manualmente. El formulario pide siempre **los datos de la madre y los del padre** (bloques «Datos de la madre» y «Datos del padre»): DNI y celular de cada uno son obligatorios y los nombres se completan con la consulta de DNI o manualmente. No se puede enviar la matrícula sin ambos, y la madre y el padre no pueden tener el mismo DNI; el servidor vuelve a comprobarlo. El correo, la dirección y la ocupación (opcional) son de la familia. En Sheets, cada uno ocupa su columna y su fila.
+La [documentación oficial de DNI](https://dniruc.apisperu.com/doc#tag/dni) incluye nombres y apellidos, **no dirección**. Por eso la dirección se solicita aparte después de la consulta; nunca se inventa ni se considera la dirección de una empresa obtenida por RUC como domicilio personal. Si falla la consulta o se agota el cupo gratuito, se ofrece completar los nombres manualmente. El formulario pide siempre **los datos de la madre y los del padre** (bloques «Datos de la madre» y «Datos del padre»): DNI y celular de cada uno son obligatorios y los nombres se completan con la consulta de DNI o manualmente. No se puede enviar la reserva sin ambos, y la madre y el padre no pueden tener el mismo DNI; el servidor vuelve a comprobarlo. El correo y la dirección son de la familia (la ocupación ya no se pide; el servidor la acepta vacía). En Sheets, cada uno ocupa su columna y su fila.
 
 ## Confirmación por WhatsApp (sin PDF)
 
-**Enviar matrícula** funciona con un solo clic: guarda los datos en Google Sheets y, en cuanto Google confirma el registro, abre un cuadro con el mensaje de confirmación ya escrito y el botón **Confirmar por WhatsApp**, que abre el chat del colegio **+51 994 384 050** (`https://wa.me/51994384050?text=…`). Si Google no confirma el registro, no se ofrece WhatsApp. No se genera ni se descarga ningún archivo, y todo ocurre en el navegador de la familia: funciona igual en `localhost` y en Vercel, y el servidor no abre sesiones de WhatsApp.
+**Reservar vacante 2027** funciona con un solo clic: guarda los datos en Google Sheets y, en cuanto Google confirma el registro, abre un cuadro con el mensaje de confirmación ya escrito y el botón **Confirmar por WhatsApp**, que abre el chat del colegio **+51 944 795 791** (`https://wa.me/51944795791?text=…`). Si Google no confirma el registro, no se ofrece WhatsApp. No se genera ni se descarga ningún archivo, y todo ocurre en el navegador de la familia: funciona igual en `localhost` y en Vercel, y el servidor no abre sesiones de WhatsApp.
 
-El mensaje incluye el trámite (inscripción y matrícula, o solo matrícula), hasta cinco estudiantes con grado y DNI (si hay más, «y N alumnos más»), el nombre y el celular de la madre y del padre, y un **código de registro**: los primeros 8 caracteres del identificador guardado en la columna ID de la pestaña `REGISTROS WEB`, para que el colegio lo ubique rápido en Sheets. Ejemplo:
+El mensaje dice que la familia reservó la vacante 2027 para que su hijo o hijos continúen, lista hasta cinco estudiantes con el grado al que pasan y su DNI (si hay más, «y N estudiantes más»), el nombre y el celular de la madre y del padre, y un **código de registro**: los primeros 8 caracteres del identificador guardado en la columna ID de la pestaña `REGISTROS WEB`, para que el colegio lo ubique rápido en Sheets. Ejemplo:
 
 ```
-Hola, colegio La Católica. Confirmo la matrícula 2027 que acabo de registrar en el portal.
-Trámite: inscripción y matrícula (alumno nuevo).
-Estudiantes:
-1. APELLIDOS NOMBRES · 3.º Primaria · DNI 00000001
+Hola, colegio La Católica. Acabo de reservar en el portal la vacante 2027 para que mi hijo o hija continúe en el colegio.
+Estudiante:
+1. APELLIDOS NOMBRES · pasa a 1.º grado de Primaria · DNI 00000001
 Madre: APELLIDOS NOMBRES · cel. 900000001
 Padre: APELLIDOS NOMBRES · cel. 900000002
 Código de registro: 1A2B3C4D
 ```
 
-- **Un solo botón:** tras guardar, el botón principal pasa a **Confirmar por WhatsApp** y vuelve a abrir el cuadro sin repetir la matrícula. Bajo el formulario queda además el enlace **Confirmar por WhatsApp**.
+- **Un solo botón:** tras guardar, el botón principal pasa a **Confirmar por WhatsApp** y vuelve a abrir el cuadro sin repetir la reserva. Bajo el formulario queda además el enlace **Confirmar por WhatsApp**.
 - **El mensaje solo sale cuando la familia pulsa Enviar** en WhatsApp: el portal nunca envía nada solo. Por eso, la fila en Sheets es la prueba del registro y el mensaje es el aviso al colegio.
-- **Si se edita el formulario** después de enviar, el botón vuelve a **Enviar matrícula** y el siguiente envío es una solicitud nueva.
-- Para cambiar el número del colegio hay que editar `SCHOOL_PHONE` y `SCHOOL_PHONE_LABEL` en `public/js/inscripcion.js` y los textos legales de `public/index.html` (términos y protección de datos). Las pruebas fallan si queda el número anterior.
+- **Si se edita el formulario** después de enviar, el botón vuelve a **Reservar vacante 2027** y el siguiente envío es una solicitud nueva.
+- Para cambiar el número del colegio hay que editar `SCHOOL_PHONE` y `SCHOOL_PHONE_LABEL` en `public/js/reserva.js` y los textos legales de `public/index.html` (términos y protección de datos). Las pruebas fallan si queda el número anterior.
 
 ## Publicar
 
