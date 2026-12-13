@@ -1,5 +1,5 @@
 'use strict';
-// Interacciones de la página: selector de grado, línea de trayectoria, comparador, cabecera y apariciones.
+// Interacciones de la página: selector de grado, línea de trayectoria, cabecera y apariciones.
 // El formulario de reserva vive en reserva.js; se comunican con el evento «lc:etapa».
 (() => {
   const {ETAPAS, NIVELES, porId, siguiente} = globalThis.LC;
@@ -69,12 +69,21 @@
     node.addEventListener('click', () => showStage(etapa.id));
     nodes?.append(node);
   });
+  // Después de 5.º de Secundaria, la meta: la universidad (no es un grado, no se puede elegir).
+  if (nodes) {
+    const goal = document.createElement('span');
+    goal.className = 'node node--goal';
+    goal.setAttribute('role', 'img');
+    goal.setAttribute('aria-label', 'La universidad, la meta después de 5.º de Secundaria');
+    goal.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-uni"/></svg><span class="node-tag node-tag--meta" aria-hidden="true">Meta</span>';
+    nodes.append(goal);
+  }
 
   function showStage(id, {animate = true} = {}) {
     const etapa = porId(id);
     const nivel = NIVELES[etapa.etapa];
     viewing = id;
-    nodes?.querySelectorAll('.node').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.id === id)));
+    nodes?.querySelectorAll('button.node').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.id === id)));
     $('#stage-eyebrow').textContent = `Etapa ${etapa.indice + 1} de ${TOTAL} · ${etapa.etapa}`;
     $('#stage-title').textContent = etapa.largo;
     $('#stage-focus').textContent = nivel.foco;
@@ -87,7 +96,7 @@
   function paintTrack() {
     const actual = current ? porId(current) : null;
     const proximo = current ? siguiente(current) : null;
-    nodes?.querySelectorAll('.node').forEach(node => {
+    nodes?.querySelectorAll('button.node').forEach(node => {
       const etapa = porId(node.dataset.id);
       node.classList.toggle('is-done', Boolean(actual) && etapa.indice < actual.indice);
       node.classList.toggle('is-current', Boolean(actual) && etapa.indice === actual.indice);
@@ -109,7 +118,7 @@
       scroller.scrollTo({left, behavior: reduceMotion.matches ? 'auto' : 'smooth'});
     }
     const fill = $('#track-fill');
-    if (fill) fill.style.transform = `scaleX(${actual ? actual.indice / (TOTAL - 1) : 0})`;
+    if (fill) fill.style.transform = `scaleX(${actual ? actual.indice / TOTAL : 0})`;
     const summary = $('#track-summary');
     if (!summary) return;
     if (!actual) {
@@ -120,7 +129,7 @@
       const restantes = TOTAL - 1 - actual.indice;
       summary.replaceChildren(
         'Su hijo lleva ', bold(`${actual.indice + 1} de ${TOTAL}`), ' grados aquí. Le quedan ',
-        bold(restantes === 1 ? '1 año' : `${restantes} años`), ' para terminar 5.º de Secundaria con el mismo currículo.'
+        bold(restantes === 1 ? '1 año' : `${restantes} años`), ' para terminar 5.º de Secundaria con el mismo currículo y dar el paso a la universidad.'
       );
     }
     swap(summary);
@@ -139,10 +148,6 @@
     chips[etapa.etapa]?.append(label);
   });
 
-  const NOTAS = {
-    i5: 'El gran paso a Primaria, con lo aprendido en Inicial como base y un equipo que ya lo conoce.',
-    p6: 'El paso a Secundaria sin empezar de cero: su historial y sus compañeros lo acompañan.'
-  };
   const cta = $('#picker-cta');
 
   function choose(id, {fromPicker = false} = {}) {
@@ -157,9 +162,12 @@
     if (proximo) {
       $('#picker-kicker').textContent = 'En 2027 pasa a';
       $('#picker-value').textContent = proximo.largo;
-      $('#picker-note').textContent = NOTAS[id] || `Sigue en ${proximo.etapa} con el mismo plan de estudios, sus profesores y sus amigos.`;
-      $('#picker-caption').textContent = `Grado ${proximo.indice + 1} de ${TOTAL} de su trayectoria en La Católica`;
-      $('#picker-progress').style.transform = `scaleX(${(proximo.indice + 1) / TOTAL})`;
+      const restantes = TOTAL - 1 - actual.indice;
+      $('#picker-note').textContent = restantes === 1
+        ? 'Le queda 1 año en La Católica: 5.º de Secundaria, y de ahí a la universidad.'
+        : `Le quedan ${restantes} años en La Católica: de ${proximo.etapa === 'Secundaria' ? `${proximo.grado} año` : proximo.nombre} a 5.º de Secundaria, y de ahí a la universidad.`;
+      $('#picker-caption').textContent = `${actual.indice + 1} de ${TOTAL}`;
+      $('#picker-progress').style.transform = `scaleX(${(actual.indice + 1) / TOTAL})`;
       $('#picker-cta-label').textContent = `Reservar vacante para ${proximo.etapa === 'Secundaria' ? `${proximo.grado} de Secundaria` : proximo.nombre}`;
       cta.disabled = false;
       cta.hidden = false;
@@ -197,30 +205,4 @@
   }));
 
   showStage(viewing, {animate: false});
-
-  /* ---------- Comparador «Si se queda / Si cambia» ---------- */
-  const seg = $('#seg');
-  const tabs = seg ? [...seg.querySelectorAll('[role=tab]')] : [];
-  function selectTab(tab, {focus = false} = {}) {
-    const name = tab.dataset.tab;
-    seg.dataset.active = name;
-    tabs.forEach(other => {
-      const active = other === tab;
-      other.setAttribute('aria-selected', String(active));
-      other.tabIndex = active ? 0 : -1;
-      const panel = document.getElementById(other.getAttribute('aria-controls'));
-      panel.hidden = !active;
-      if (active) swap(panel);
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-      selectTab(tabs[next], {focus: true});
-    });
-  });
 })();

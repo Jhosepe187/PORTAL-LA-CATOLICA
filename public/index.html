@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#002559">
-  <meta name="description" content="Reserve la vacante 2027 de su hijo en La Católica: un mismo currículo de Inicial a 5.º de Secundaria, en Cajamarca.">
+  <meta name="description" content="Reserve la vacante 2027 de su hijo en La Católica: un mismo currículo de Inicial a 5.º de Secundaria, rumbo a la universidad, en Cajamarca.">
   <title>Continuidad 2027 · La Católica</title>
   <link rel="icon" href="assets/img/icono.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +36,10 @@
   <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0m3-6h3m-3 3h3"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-uni" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5H3ZM6 12v5m4-5v5m4-5v5m4-5v5M3.5 20h17"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.5h6m-5 0v6l-5.2 8.7c-.6 1 .1 2.3 1.3 2.3h11.8c1.2 0 1.9-1.3 1.3-2.3L14 9.5v-6M7.5 15h9"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.5Z"/><path d="M9 9.2c.2 2.6 2.6 5.2 5.4 5.6l1.1-1.3-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8Z"/></symbol>
 </defs></svg>
 
@@ -45,10 +49,11 @@
   <div class="container header-inner">
     <a class="brand" href="#inicio" aria-label="La Católica, ir al inicio">
       <img src="assets/img/logo.webp" alt="" width="520" height="520">
-      <span><b>La Católica</b><small>Institución Educativa Privada</small></span>
+      <span><b>La Católica</b><small>Dios, virtud y sabiduría</small></span>
     </a>
     <nav class="header-nav" aria-label="Secciones">
       <a href="#trayectoria">Trayectoria</a>
+      <a href="#universidad">Universidad</a>
       <a href="#razones">Por qué quedarse</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
@@ -67,7 +72,7 @@
       <div class="hero-copy">
         <p class="eyebrow eyebrow--dark" data-reveal>Continuidad 2027</p>
         <h1 class="hero-title" id="hero-title" data-reveal style="--d:60ms">Sigamos<br>creciendo<br><em>juntos</em></h1>
-        <p class="hero-lead" data-reveal style="--d:120ms">Su hijo ya tiene aquí su camino trazado a la universidad: Un mismo currículo de Inicial a 5.º de Secundaria, profesores que lo conocen y amigos de siempre. Reserve hoy su vacante 2027.</p>
+        <p class="hero-lead" data-reveal style="--d:120ms">Su hijo ya tiene aquí su camino trazado a la universidad: un mismo currículo de Inicial a 5.º de Secundaria, profesores que lo conocen y amigos de siempre. Reserve hoy su vacante 2027.</p>
         <div class="hero-actions" data-reveal style="--d:170ms">
           <a class="btn btn--primary" href="#reserva"><span>Reservar vacante 2027</span><svg class="icon"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="#razones"><span>Ver por qué quedarse</span></a>
@@ -87,8 +92,9 @@
           <p class="picker-kicker" id="picker-kicker">Elija su grado actual</p>
           <p class="picker-value" id="picker-value">y le mostramos su camino en 2027</p>
           <p class="picker-note" id="picker-note">Toque un grado: verá a qué grado pasa y cuánto le queda de su trayectoria en La Católica.</p>
+          <p class="progress-caption"><span>14 grados, un mismo currículo</span><span id="picker-caption"></span></p>
           <div class="progress" aria-hidden="true"><span id="picker-progress"></span></div>
-          <p class="progress-caption" id="picker-caption">14 grados, un mismo currículo</p>
+          <p class="picker-goal"><svg class="icon"><use href="#i-uni"/></svg>Meta: la universidad</p>
         </div>
         <button type="button" class="btn btn--navy btn--block" id="picker-cta" disabled><span id="picker-cta-label">Reservar vacante 2027</span><svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
@@ -113,22 +119,24 @@
       <div class="section-head">
         <p class="eyebrow" data-reveal>Un mismo currículo</p>
         <h2 class="h-sec" id="trayectoria-title" data-reveal style="--d:50ms">Toda su línea académica, en <mark>un solo lugar</mark></h2>
-        <p class="lead" data-reveal style="--d:100ms">En La Católica, aseguramos la continuidad desde inicial, primaria y secundaria hasta la universidad. Cambiar de colegio a mitad del camino es empezar otro plan de estudios. Toque cada grado para recorrer la etapa.</p>
+        <p class="lead" data-reveal style="--d:100ms">En La Católica, lo que aprende en Inicial prepara la Primaria, la Primaria prepara la Secundaria y la Secundaria prepara la universidad. Cambiar de colegio a mitad del camino es empezar otro plan de estudios. Toque cada grado para recorrer la etapa.</p>
       </div>
 
       <div class="track-card" data-reveal style="--d:140ms">
         <p class="track-summary" id="track-summary" aria-live="polite">Elija el grado de su hijo en la portada y verá aquí cuánto camino le queda.</p>
         <div class="track-scroll">
-          <div class="track" id="track" role="group" aria-label="Los 14 grados de La Católica">
+          <div class="track" id="track" role="group" aria-label="Los 14 grados de La Católica y la universidad como meta">
             <div class="track-bands" aria-hidden="true">
               <span class="band band--inicial">Inicial</span>
               <span class="band band--primaria">Primaria</span>
               <span class="band band--secundaria">Secundaria</span>
+              <span class="band band--meta">Meta</span>
             </div>
             <div class="track-line" aria-hidden="true"><span id="track-fill"></span></div>
             <div class="track-nodes" id="track-nodes"></div>
           </div>
         </div>
+        <p class="track-goal"><svg class="icon"><use href="#i-uni"/></svg><span>Después de 5.º de Secundaria: la universidad. Un mismo plan de estudios de principio a fin, sin empezar de nuevo en otro colegio.</span></p>
         <div class="stage" id="stage" aria-live="polite">
           <div class="stage-copy">
             <p class="eyebrow" id="stage-eyebrow">Etapa 1 de 14</p>
@@ -169,7 +177,7 @@
               <li>Un equipo que ya sabe cómo aprende.</li>
             </ul></div>
           </div>
-          <button type="button" class="btn btn--outline" data-etapa="i5"><span>Reservar para 1.º grado</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn btn--navy" data-etapa="i5"><span>Reservar para 1.º grado</span><svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
         <article class="leap" data-reveal style="--d:70ms">
           <div class="leap-head"><span class="leap-from">6.º grado</span><svg class="icon"><use href="#i-arrow"/></svg><span class="leap-to">1.º año</span></div>
@@ -178,16 +186,57 @@
             <div><p class="leap-label">Lo que cambia</p><ul class="ticks">
               <li>41 horas semanales, de 7:15 a.m. a 1:40 p.m.</li>
               <li>Pensamiento científico, emprendimiento y tecnología.</li>
-              <li>Cinco años rumbo a los exámenes Cambridge English.</li>
+              <li>Cinco años de preparación para la universidad, rumbo a Cambridge English.</li>
             </ul></div>
             <div><p class="leap-label">Lo que se queda</p><ul class="ticks ticks--gold">
               <li>Su historial completo de notas y asistencia en Cubicol.</li>
               <li>Tutoría semanal y un psicólogo en el nivel.</li>
-              <li>Sus compañeros de toda la vida.</li>
+              <li>El mismo plan que lo lleva hasta la universidad.</li>
             </ul></div>
           </div>
-          <button type="button" class="btn btn--outline" data-etapa="p6"><span>Reservar para 1.º de Secundaria</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn btn--navy" data-etapa="p6"><span>Reservar para 1.º de Secundaria</span><svg class="icon"><use href="#i-arrow"/></svg></button>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUMBO A LA UNIVERSIDAD -->
+  <section class="section section--dark uni" id="universidad" aria-labelledby="uni-title">
+    <span class="deco ring ring--uni" aria-hidden="true"></span>
+    <span class="deco disc disc--uni" aria-hidden="true"></span>
+    <div class="container">
+      <div class="uni-grid">
+        <div class="uni-copy">
+          <p class="eyebrow eyebrow--dark" data-reveal>Su futuro</p>
+          <h2 class="h-sec" id="uni-title" data-reveal style="--d:50ms">Su futuro en la universidad <em>empieza aquí</em></h2>
+          <p class="lead" data-reveal style="--d:100ms">En La Católica la universidad no se prepara en 5.º de Secundaria: se prepara desde Inicial. Cada grado construye sobre el anterior, así que quedarse es asegurarle a su hijo un camino completo hasta la universidad, sin saltos ni vacíos a mitad del camino.</p>
+          <ul class="uni-list" data-reveal style="--d:140ms">
+            <li><svg class="icon"><use href="#i-check"/></svg>Llega a 5.º de Secundaria con el mismo plan de estudios de principio a fin.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Egresa con inglés rumbo a la certificación Cambridge English.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Elige su carrera acompañado por tutores y un psicólogo que lo conocen desde pequeño.</li>
+          </ul>
+        </div>
+        <div class="uni-path" data-reveal style="--d:120ms">
+          <p class="eyebrow">El camino de su hijo</p>
+          <h3 class="uni-path-title">Si hoy está en 5 años</h3>
+          <ol class="uni-steps">
+            <li class="uni-step uni-step--inicial"><span class="uni-when">Hoy</span><b>Inicial · 5 años</b><span>Termina Inicial con hábitos y lectura inicial.</span></li>
+            <li class="uni-step uni-step--primaria"><span class="uni-when">Siguiente etapa</span><b>Primaria · 1.º a 6.º</b><span>Bases sólidas en todas las áreas.</span></li>
+            <li class="uni-step uni-step--secundaria"><span class="uni-when">Después</span><b>Secundaria · 1.º a 5.º</b><span>Ciencia, emprendimiento e inglés Cambridge.</span></li>
+            <li class="uni-step uni-step--meta"><span class="uni-mark" aria-hidden="true"><svg class="icon"><use href="#i-uni"/></svg></span><span class="uni-when">La meta</span><b>La universidad</b><span>Llega con un plan completo y una vocación clara.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="pillars">
+        <article class="pillar" data-reveal><span class="pillar-icon"><svg class="icon"><use href="#i-book"/></svg></span><h3 class="h4">Un plan que termina en la universidad</h3><p>14 grados con un mismo currículo: cada año está pensado para lo que la universidad le pedirá.</p></article>
+        <article class="pillar" data-reveal style="--d:50ms"><span class="pillar-icon"><svg class="icon"><use href="#i-globe"/></svg></span><h3 class="h4">Inglés con certificación</h3><p>Una ruta continua de inglés que lo lleva a los exámenes Cambridge English antes de egresar.</p></article>
+        <article class="pillar" data-reveal style="--d:90ms"><span class="pillar-icon"><svg class="icon"><use href="#i-flask"/></svg></span><h3 class="h4">Ciencia y emprendimiento</h3><p>Pensamiento científico, emprendimiento y tecnología en Secundaria: la base de cualquier carrera.</p></article>
+        <article class="pillar" data-reveal style="--d:120ms"><span class="pillar-icon"><svg class="icon"><use href="#i-compass"/></svg></span><h3 class="h4">Una vocación acompañada</h3><p>Tutoría semanal y un psicólogo por nivel que lo ayudan a elegir su carrera con confianza.</p></article>
+      </div>
+      <div class="datos">
+        <div class="dato" data-reveal><span class="dato-tag">Dato por confirmar</span><b>— %</b><p>de nuestros egresados ingresa a la universidad</p></div>
+        <div class="dato" data-reveal style="--d:50ms"><span class="dato-tag">Dato por confirmar</span><b>—</b><p>universidades donde estudian nuestros egresados</p></div>
+        <div class="dato" data-reveal style="--d:90ms"><span class="dato-tag">Dato por confirmar</span><b>—</b><p>egresados con ingreso directo o beca universitaria</p></div>
       </div>
     </div>
   </section>
@@ -198,10 +247,10 @@
       <div class="section-head">
         <p class="eyebrow" data-reveal>Dios, virtud y sabiduría</p>
         <h2 class="h-sec" id="razones-title" data-reveal style="--d:50ms">¿Por qué quedarse en <mark>La Católica</mark>?</h2>
-        <p class="lead" data-reveal style="--d:100ms">Seis razones para que su hijo termine aquí lo que empezó aquí.</p>
+        <p class="lead" data-reveal style="--d:100ms">Seis razones para que su hijo termine aquí lo que empezó aquí y llegue preparado a la universidad.</p>
       </div>
       <div class="reasons-grid">
-        <article class="card" data-reveal><span class="card-icon"><svg class="icon"><use href="#i-path"/></svg></span><h3 class="h4">Un mismo currículo</h3><p>Un plan de estudios pensado de los 3 a los 16 años: sin temas repetidos ni vacíos al cambiar de grado.</p></article>
+        <article class="card" data-reveal><span class="card-icon"><svg class="icon"><use href="#i-path"/></svg></span><h3 class="h4">Un mismo currículo</h3><p>Un plan de estudios pensado de los 3 a los 16 años: sin temas repetidos ni vacíos al cambiar de grado, con la universidad como meta.</p></article>
         <article class="card" data-reveal style="--d:50ms"><span class="card-icon"><svg class="icon"><use href="#i-heart"/></svg></span><h3 class="h4">Lo conocen por su nombre</h3><p>Docentes, tutores y un psicólogo por nivel que acompañan a su hijo, con una hora semanal de tutoría.</p></article>
         <article class="card" data-reveal style="--d:90ms"><span class="card-icon"><svg class="icon"><use href="#i-globe"/></svg></span><h3 class="h4">Inglés en todos los grados</h3><p>Una ruta continua de inglés rumbo a los exámenes Cambridge English, en un colegio de referencia Google for Education.</p></article>
         <article class="card" data-reveal style="--d:40ms"><span class="card-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3 class="h4">Su historial, completo</h3><p>Notas, asistencia y comunicados al día en Cubicol. Toda su trayectoria en un solo registro.</p></article>
@@ -214,42 +263,45 @@
   <!-- QUEDARSE O CAMBIAR -->
   <section class="section section--dark compare" aria-labelledby="compare-title">
     <span class="deco ring ring--compare" aria-hidden="true"></span>
-    <div class="container compare-grid">
+    <div class="container">
       <div class="section-head">
         <p class="eyebrow eyebrow--dark" data-reveal>Quedarse o cambiar</p>
         <h2 class="h-sec" id="compare-title" data-reveal style="--d:50ms">Lo que su hijo <em>conserva</em> al quedarse</h2>
         <p class="lead" data-reveal style="--d:100ms">Cambiar de colegio no es solo cambiar de aula. Compare los dos caminos.</p>
       </div>
-      <div class="compare-card" data-reveal style="--d:120ms">
-        <div class="seg" role="tablist" aria-label="Comparar caminos" id="seg">
-          <button type="button" role="tab" id="tab-queda" aria-selected="true" aria-controls="panel-queda" data-tab="queda">Si se queda</button>
-          <button type="button" role="tab" id="tab-cambia" aria-selected="false" aria-controls="panel-cambia" data-tab="cambia" tabindex="-1">Si cambia de colegio</button>
-          <div class="seg-active" aria-hidden="true"><span>Si se queda</span><span>Si cambia de colegio</span></div>
+      <div class="compare-cols">
+        <div class="compare-card compare-card--yes" data-reveal>
+          <h3 class="compare-pill">Si se queda</h3>
+          <ul class="compare-list compare-list--yes">
+            <li><svg class="icon"><use href="#i-check"/></svg>Continúa el mismo plan de estudios, sin vacíos ni repeticiones.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Sus profesores, su tutor y su psicólogo ya saben cómo aprende.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Conserva a sus amigos y a su comunidad.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Su historial de notas y asistencia sigue completo en Cubicol.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Sigue su ruta de inglés hacia Cambridge English.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Llega a la universidad con un camino sin interrupciones.</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>Sin trámites de traslado: solo reserve su vacante.</li>
+          </ul>
         </div>
-        <ul class="compare-list compare-list--yes" id="panel-queda" role="tabpanel" aria-labelledby="tab-queda">
-          <li><svg class="icon"><use href="#i-check"/></svg>Continúa el mismo plan de estudios, sin vacíos ni repeticiones.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Sus profesores, su tutor y su psicólogo ya saben cómo aprende.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Conserva a sus amigos y a su comunidad.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Su historial de notas y asistencia sigue completo en Cubicol.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Sigue su ruta de inglés hacia Cambridge English.</li>
-          <li><svg class="icon"><use href="#i-check"/></svg>Sin trámites de traslado: solo reserve su vacante.</li>
-        </ul>
-        <ul class="compare-list compare-list--no" id="panel-cambia" role="tabpanel" aria-labelledby="tab-cambia" hidden>
-          <li><svg class="icon"><use href="#i-x"/></svg>Otro plan de estudios: temas que se repiten y otros que faltan.</li>
-          <li><svg class="icon"><use href="#i-x"/></svg>Un equipo nuevo que recién empieza a conocerlo.</li>
-          <li><svg class="icon"><use href="#i-x"/></svg>Empezar de cero con compañeros nuevos.</li>
-          <li><svg class="icon"><use href="#i-x"/></svg>Su historial se queda atrás y empieza un registro nuevo.</li>
-          <li><svg class="icon"><use href="#i-x"/></svg>Otro programa de inglés, con otro punto de partida.</li>
-          <li><svg class="icon"><use href="#i-x"/></svg>Trámites de traslado y un periodo de adaptación.</li>
-        </ul>
-        <a class="btn btn--primary btn--block" href="#reserva"><span>Quedarse en La Católica</span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <div class="compare-card compare-card--no" data-reveal style="--d:70ms">
+          <h3 class="compare-pill">Si cambia de colegio</h3>
+          <ul class="compare-list compare-list--no">
+            <li><svg class="icon"><use href="#i-minus"/></svg>Otro plan de estudios: temas que se repiten y otros que faltan.</li>
+            <li><svg class="icon"><use href="#i-minus"/></svg>Un equipo nuevo que recién empieza a conocerlo.</li>
+            <li><svg class="icon"><use href="#i-minus"/></svg>Empezar de cero con compañeros nuevos.</li>
+            <li><svg class="icon"><use href="#i-minus"/></svg>Su historial se queda atrás y empieza un registro nuevo.</li>
+            <li><svg class="icon"><use href="#i-minus"/></svg>Otro programa de inglés, con otro punto de partida.</li>
+            <li><svg class="icon"><use href="#i-minus"/></svg>Su preparación para la universidad se reorganiza a mitad del camino.</li>
+            <li><svg class="icon"><use href="#i-minus"/></svg>Trámites de traslado y un periodo de adaptación.</li>
+          </ul>
+        </div>
       </div>
+      <a class="btn btn--primary compare-cta" href="#reserva"><span>Quedarse en La Católica</span><svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
   </section>
 
   <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>Continuidad 2027</span><i></i><span>Un mismo currículo</span><i></i><span>De Inicial a Secundaria</span><i></i><span>Dios, virtud y sabiduría</span><i></i>
-    <span>Continuidad 2027</span><i></i><span>Un mismo currículo</span><i></i><span>De Inicial a Secundaria</span><i></i><span>Dios, virtud y sabiduría</span><i></i>
+    <span>Quedarse en La Católica</span><i></i><span>Continuidad 2027</span><i></i><span>Un mismo currículo</span><i></i><span>Rumbo a la universidad</span><i></i><span>Dios, virtud y sabiduría</span><i></i>
+    <span>Quedarse en La Católica</span><i></i><span>Continuidad 2027</span><i></i><span>Un mismo currículo</span><i></i><span>Rumbo a la universidad</span><i></i><span>Dios, virtud y sabiduría</span><i></i>
   </div></div>
 
   <!-- FORMULARIO DE RESERVA (usa el mismo servidor y Google Sheet de matrículas) -->
@@ -266,6 +318,7 @@
           <li><svg class="icon"><use href="#i-phone"/></svg>DNI y celular de la madre y del padre</li>
           <li><svg class="icon"><use href="#i-mail"/></svg>Un correo electrónico de la familia</li>
         </ul>
+        <p class="reserve-note"><svg class="icon"><use href="#i-uni"/></svg><span>Reservar hoy es mantener a su hijo en un camino que termina en la universidad.</span></p>
         <p class="reserve-alt">¿Prefiere hacerlo por WhatsApp? Escríbanos al <a class="wa-link" target="_blank" rel="noopener" href="https://wa.me/51944795791">944 795 791</a>.</p>
       </div>
 
@@ -321,8 +374,10 @@
       <div class="section-head">
         <p class="eyebrow" data-reveal>¿Tiene dudas?</p>
         <h2 class="h-sec" id="faq-title" data-reveal style="--d:50ms">Preguntas <mark>frecuentes</mark></h2>
+        <p class="lead" data-reveal style="--d:100ms">Si no encuentra su respuesta, escríbanos al 944 795 791 o visítenos en Jr. Tarapacá 634, Cajamarca.</p>
       </div>
       <div class="faq-list">
+        <details data-reveal open><summary>¿Cómo prepara La Católica a mi hijo para la universidad?</summary><div><p>Con un mismo currículo de Inicial a 5.º de Secundaria, inglés rumbo a Cambridge English, pensamiento científico y emprendimiento en Secundaria, y tutoría semanal con un psicólogo por nivel que lo ayuda a elegir su carrera.</p></div></details>
         <details data-reveal><summary>¿Qué pasa cuando envío la reserva?</summary><div><p>Sus datos se registran en el colegio y se abre WhatsApp con un mensaje ya escrito para confirmar. La vacante y la matrícula se confirman por los canales oficiales del colegio.</p></div></details>
         <details data-reveal style="--d:40ms"><summary>Tengo más de un hijo en el colegio, ¿lo hago dos veces?</summary><div><p>No. En el primer paso pulse «Agregar otro hijo o hija» y reserve a todos en el mismo envío.</p></div></details>
         <details data-reveal style="--d:70ms"><summary>¿Este formulario tiene algún costo?</summary><div><p>No. El portal no recibe pagos. Los montos y las fechas de pago los informa el colegio por sus canales oficiales.</p></div></details>
@@ -334,8 +389,8 @@
 
   <section class="prefooter" aria-labelledby="prefooter-title">
     <div class="container prefooter-inner">
-      <div><p class="eyebrow eyebrow--navy">Le acompañamos</p><h2 class="h1" id="prefooter-title">¿Prefiere conversarlo?</h2><p>Cuéntenos cómo va su hijo y le ayudamos con su paso a 2027.</p></div>
-      <a class="btn btn--navy" href="https://wa.me/51944795791" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Escribir al 944 795 791</span></a>
+      <div><p class="eyebrow eyebrow--navy">Le acompañamos</p><h2 class="h1" id="prefooter-title">¿Prefiere conversarlo?</h2><p>Cuéntenos cómo va su hijo y le ayudamos con su paso a 2027 y su camino a la universidad.</p></div>
+      <a class="btn btn--whatsapp" href="https://wa.me/51944795791" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg><span>Escribir al 944 795 791</span></a>
     </div>
   </section>
 </main>
@@ -343,8 +398,12 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="brand brand--footer"><img src="assets/img/logo.webp" alt="" width="520" height="520"><span><b>La Católica</b><small>Dios, virtud y sabiduría</small></span></div>
-    <p><svg class="icon"><use href="#i-pin"/></svg>Jr. Tarapacá 634, Cajamarca, Perú</p>
+    <div class="footer-contact">
+      <p><svg class="icon"><use href="#i-pin"/></svg>Jr. Tarapacá 634, Cajamarca, Perú</p>
+      <p><svg class="icon"><use href="#i-chat"/></svg><a href="https://wa.me/51944795791" target="_blank" rel="noopener">WhatsApp 944 795 791</a></p>
+    </div>
     <p class="legal-links"><button type="button" class="link" data-open="terms">Términos y condiciones</button><button type="button" class="link" data-open="privacy">Protección de datos</button></p>
+    <p class="copyright">© 2026 La Católica · Cajamarca. Continuidad 2027.</p>
   </div>
 </footer>
 
