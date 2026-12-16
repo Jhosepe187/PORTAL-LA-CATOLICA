@@ -49,12 +49,12 @@ test('Google bridge: recuperar envío interrumpido y rechazar clave incorrecta',
   assert.equal(sheets.get('REGISTROS WEB').values[1][2],'COMPLETO');
 });
 test('Google bridge: cada grado va a su pestaña del Sheet',()=>{
-  const tabs={Primaria:['1ro PRIM','2do PRIM','3ro PRIM','4to PRIM','5to PRIM','6to PRIM'],Secundaria:['1ro SEC','2do SEC','3ro SEC','4to SEC','5to SEC']};
+  const tabs={Kinder:['3 AÑOS','4 AÑOS','5 AÑOS'],Primaria:['1ro PRIM','2do PRIM','3ro PRIM','4to PRIM','5to PRIM','6to PRIM'],Secundaria:['1ro SEC','2do SEC','3ro SEC','4to SEC','5to SEC']};
   for(const [nivel,names] of Object.entries(tabs)) names.forEach((name,i)=>{
     const {send,sheets}=setup();
     if(!sheets.has(name)) sheets.set(name,sheets.get('1ro PRIM'));
     if(name!=='1ro PRIM') sheets.delete('1ro PRIM');
-    const result=send({...data,estudiantes:[{...data.estudiantes[0],grado:`${i+1}.º`,nivel}]});
+    const result=send({...data,estudiantes:[{...data.estudiantes[0],grado:nivel==='Kinder'?['I','II','III'][i]:`${i+1}.º`,nivel}]});
     assert.equal(result.ok,true,`${name}: ${result.error}`);
   });
 });
@@ -62,7 +62,7 @@ test('Google bridge: Kinder va a su pestaña',()=>{
   for(const grado of ['I','II','III']){
     const {send,sheets}=setup();
     const sheet=sheets.get('1ro PRIM');
-    sheets.delete('1ro PRIM');sheets.set(`Kinder ${grado}`,sheet);
+    sheets.delete('1ro PRIM');sheets.set({I:'3 AÑOS',II:'4 AÑOS',III:'5 AÑOS'}[grado],sheet);
     const result=send({...data,estudiantes:[{...data.estudiantes[0],nivel:'Kinder',grado}]});
     assert.equal(result.ok,true,result.error);
     assert.equal(sheet.values[5][3],grado);

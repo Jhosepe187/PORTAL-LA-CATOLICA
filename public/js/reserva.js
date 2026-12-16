@@ -317,19 +317,26 @@ function gradeLabel(student) {
   const etapa = ETAPAS.find(item => item.nivel === student.nivel && item.grado === student.grado);
   return etapa ? etapa.largo : `${student.grado} ${student.nivel}`;
 }
-function whatsappMessage(data, id) {
+// Grado 2026: el anterior al grado al que pasa (el formulario guarda solo el grado 2027).
+function currentGradeLabel(student) {
+  const proximo = ETAPAS.find(item => item.nivel === student.nivel && item.grado === student.grado);
+  return proximo && proximo.indice > 0 ? ETAPAS[proximo.indice - 1].largo : '';
+}
+// Solo el saludo y, por estudiante, nombre, DNI, grado actual y grado al que pasa.
+function whatsappMessage(data) {
   const many = data.estudiantes.length > 1;
-  const listed = data.estudiantes.slice(0, MAX_LISTED_STUDENTS)
-    .map((student, index) => `${index + 1}. ${student.nombre} · pasa a ${gradeLabel(student)} · DNI ${student.dni}`);
-  const hidden = data.estudiantes.length - listed.length;
-  if (hidden > 0) listed.push(`y ${hidden} estudiante${hidden > 1 ? 's' : ''} más`);
+  const blocks = data.estudiantes.slice(0, MAX_LISTED_STUDENTS).map(student => [
+    `Nombre del estudiante: ${student.nombre}`,
+    `DNI del estudiante: ${student.dni}`,
+    `Grado actual: ${currentGradeLabel(student)}`,
+    `Pasa a: ${gradeLabel(student)}`
+  ].join('\n'));
+  const hidden = data.estudiantes.length - blocks.length;
+  if (hidden > 0) blocks.push(`y ${hidden} estudiante${hidden > 1 ? 's' : ''} más`);
   return [
     `Hola, colegio La Católica. Acabo de reservar en el portal la vacante 2027 para que ${many ? 'mis hijos continúen' : 'mi hijo o hija continúe'} en el colegio.`,
-    `Estudiante${many ? 's' : ''}:`,
-    ...listed,
-    ...data.contactos.map(contact => `${contact.parentesco}: ${contact.nombre} · cel. ${contact.celular}`),
-    `Código de registro: ${id.slice(0, 8).toUpperCase()}`
-  ].join('\n');
+    ...blocks
+  ].join('\n\n');
 }
 function showConfirmation(message) {
   $('#submit-label').textContent = LABEL_CONFIRM;
@@ -346,7 +353,7 @@ form.addEventListener('input', resetDelivery);
 form.addEventListener('change', resetDelivery);
 
 function prepareConfirmation(data, id) {
-  const message = whatsappMessage(data, id);
+  const message = whatsappMessage(data);
   const url = `https://wa.me/${SCHOOL_PHONE}?text=${encodeURIComponent(message)}`;
   confirmation = {message, url};
   $('#whatsapp-chat').href = url;

@@ -1,0 +1,12 @@
+# Nunca subir secretos ni archivos locales a Vercel: las claves viven en las variables del proyecto.
+.env
+.env.*
+!.env.example
+.claude/
+.impeccable/
+.vscode/
+tests/
+scripts/
+google-apps-script/
+docs/
+*.log

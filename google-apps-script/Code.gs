@@ -1,15 +1,27 @@
 // Instalar como script vinculado al Google Sheet indicado.
-// Propiedades del script: BACKEND_SECRET (misma clave que .env).
+// Propiedad del script BACKEND_SECRET: la misma clave que GOOGLE_SCRIPT_SECRET en Vercel.
 const SHEET_ID = '1oOGKUDzX903fU2YVHHEI5ObxZYpP-Xeo7wuXhT2aZM8';
 const AUDIT = 'REGISTROS WEB';
+// Inicial: el formulario envía Kinder I/II/III; en la hoja son las pestañas de 3, 4 y 5 años.
+const KINDER_TABS = {I:'3 AÑOS', II:'4 AÑOS', III:'5 AÑOS'};
+
+function authorized_(given) {
+  const secret = PropertiesService.getScriptProperties().getProperty('BACKEND_SECRET');
+  return Boolean(secret) && typeof given === 'string' && given === secret;
+}
+
+// Abrir la URL /exec una vez (con la cuenta dueña) autoriza el acceso del script a la hoja.
+function doGet() {
+  SpreadsheetApp.openById(SHEET_ID).getName();
+  return ContentService.createTextOutput(JSON.stringify({ok:true,servicio:'Puente La Católica'})).setMimeType(ContentService.MimeType.JSON);
+}
 
 function doPost(e) {
   let lock;
   const reply = value => ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
   try {
     const body = JSON.parse(e.postData.contents);
-    const secret = PropertiesService.getScriptProperties().getProperty('BACKEND_SECRET');
-    if (!secret || body.secret !== secret) return reply({ok:false,error:'Acceso no autorizado.'});
+    if (!authorized_(body.secret)) return reply({ok:false,error:'Acceso no autorizado.'});
     if (!/^[0-9a-f-]{36}$/i.test(body.id || '')) throw new Error('Solicitud inválida.');
     const data = body.data;
     if (!data || !['nuevo','promovido'].includes(data.tipo) || !Array.isArray(data.estudiantes) || !data.estudiantes.length || data.estudiantes.length>50 || !Array.isArray(data.contactos) || !data.contactos.length || data.contactos.length>2) throw new Error('Datos inválidos.');
@@ -34,7 +46,7 @@ function doPost(e) {
       const digit = String(s.grado).match(/^([1-6])\.º$/);
       const valid = s.nivel==='Kinder' ? ['I','II','III'].includes(s.grado) : digit && (s.nivel==='Primaria' || (s.nivel==='Secundaria' && +digit[1]<=5));
       if(!valid || !/^\d{8}$/.test(s.dni)) throw new Error('Estudiante inválido.');
-      const tab = s.nivel==='Kinder' ? 'Kinder '+s.grado : ['1ro','2do','3ro','4to','5to','6to'][digit[1]-1]+(s.nivel==='Primaria'?' PRIM':' SEC');
+      const tab = s.nivel==='Kinder' ? KINDER_TABS[s.grado] :['1ro','2do','3ro','4to','5to','6to'][digit[1]-1]+(s.nivel==='Primaria'?' PRIM':' SEC');
       const sheet = book.getSheetByName(tab);
       if (!sheet) throw new Error('No se encontró la pestaña '+tab+'.');
       const last = Math.max(25,sheet.getLastRow());

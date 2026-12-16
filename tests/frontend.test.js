@@ -123,10 +123,10 @@ for (const url of ['http://localhost:3000', 'https://reserva.example']) {
     const message = messageOf(href);
     assert.equal(doc.querySelector('#whatsapp-message').textContent, message);
     assert.match(message, /^Hola, colegio La Católica\. Acabo de reservar en el portal la vacante 2027 para que mis hijos continúen/);
-    assert.match(message, /1\. HIJA DE INICIAL · pasa a 1\.º grado de Primaria · DNI 70000001/);
-    assert.match(message, /2\. HIJO DE PRIMARIA · pasa a 1\.º año de Secundaria · DNI 70000002/);
-    assert.match(message, /Madre: CONTACTO 00012345 · cel\. 900000000/);
-    assert.ok(message.includes(`Código de registro: ${headers['Idempotency-Key'].slice(0, 8).toUpperCase()}`));
+    assert.ok(message.includes('Nombre del estudiante: HIJA DE INICIAL\nDNI del estudiante: 70000001\nGrado actual: Inicial 5 años\nPasa a: 1.º grado de Primaria'));
+    assert.ok(message.includes('Nombre del estudiante: HIJO DE PRIMARIA\nDNI del estudiante: 70000002\nGrado actual: 6.º grado de Primaria\nPasa a: 1.º año de Secundaria'));
+    // Solo el saludo y los datos de cada estudiante: sin contactos ni códigos.
+    assert.doesNotMatch(message, /Madre|Padre|CONTACTO|900000000|Código/);
     doc.querySelector('#whatsapp-open').click();
     assert.equal(chats.length, 1);
     assert.equal(chats[0].target, '_blank');
@@ -310,8 +310,8 @@ test('con muchos hermanos el mensaje lista cinco y el enlace sigue siendo corto'
   const make = total => ({tipo: 'promovido', estudiantes: Array.from({length: total}, (_, i) => ({nombre: 'ESTUDIANTE CON NOMBRE LARGO DE PRUEBA ' + (i + 1), dni: String(i).padStart(8, '0'), nivel: 'Kinder', grado: 'II'})), contactos: [{parentesco: 'Madre', nombre: 'MADRE CON NOMBRE MUY LARGO DE PRUEBA', celular: '900000000'}, {parentesco: 'Padre', nombre: 'PADRE CON NOMBRE MUY LARGO DE PRUEBA', celular: '911111111'}]});
   const id = 'abcdef12-0000-4000-8000-000000000000';
   const seven = window.whatsappMessage(make(7), id);
-  assert.equal((seven.match(/^\d\. /gm) || []).length, 5);
-  assert.match(seven, /pasa a Inicial 4 años/);
+  assert.equal((seven.match(/^Nombre del estudiante: /gm) || []).length, 5);
+  assert.match(seven, /Grado actual: Inicial 3 años\nPasa a: Inicial 4 años/);
   assert.match(seven, /^y 2 estudiantes más$/m);
   assert.match(window.whatsappMessage(make(6), id), /^y 1 estudiante más$/m);
   assert.match(window.whatsappMessage(make(1), id), /mi hijo o hija continúe/);
