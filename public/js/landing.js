@@ -45,6 +45,36 @@
     revealed.forEach(element => element.classList.add('is-in'));
   }
 
+  /* ---------- Cifras de egresados: cuentan hasta su valor al aparecer ---------- */
+  // El HTML ya trae el valor final: sin JS o con movimiento reducido se ve tal cual.
+  const counters = document.querySelectorAll('[data-count]');
+  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    const easeOut = t => 1 - Math.pow(1 - t, 4);
+    const run = number => {
+      const target = Number(number.dataset.count);
+      const {prefix = '', suffix = ''} = number.dataset;
+      const delay = parseFloat(getComputedStyle(number.closest('[data-reveal]') || number).getPropertyValue('--d')) || 0;
+      const duration = 1100;
+      let start = null;
+      number.textContent = `${prefix}0${suffix}`;
+      const tick = now => {
+        start ??= now + delay;
+        const t = Math.min(Math.max((now - start) / duration, 0), 1);
+        number.textContent = `${prefix}${Math.round(easeOut(t) * target)}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const countObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        run(entry.target);
+        countObserver.unobserve(entry.target);
+      }
+    }, {rootMargin: '0px 0px -60px 0px', threshold: .12});
+    counters.forEach(number => countObserver.observe(number));
+  }
+
   /* ---------- Cuenta regresiva al 1 de enero de 2027 ---------- */
   const countdown = $('#countdown');
   const days = Math.ceil((new Date(2027, 0, 1) - new Date()) / 86400000);
